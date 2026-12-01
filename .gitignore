@@ -53,7 +53,6 @@ us_put/*
 
 !us_put/fpga/
 us_put/fpga/*
-!us_put/fpga/README.md
 !us_put/fpga/quant_table.csv
 !us_put/fpga/timing.xdc
 
