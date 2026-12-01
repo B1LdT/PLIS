@@ -1,2 +1,0 @@
-precision,reuse,strategy,mean_err_price,max_err_price,mean_err_delta,max_err_delta,mean_err_gamma,max_err_gamma,mean_err_vega,max_err_vega,ok_price,ok_delta,latency_cycles_best,latency_cycles_worst,interval_cycles,est_clock_ns,DSP,DSP_%,LUT,LUT_%,FF,FF_%,BRAM_18K,BRAM_%,latency_ns
-per_layer,1,Resource,0.00018350648777232237,0.0006968442555453476,0.00024233929703404276,0.0013843248470344373,0.005564901444609764,0.01779468490504029,0.00024383401044105303,0.0008671134681002586,True,True,24,24,15,3.637,124,56.4,4093,7.7,9614,9.0,24,8.6,120.0

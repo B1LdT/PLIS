@@ -1,2 +1,0 @@
-# PLIS-
-project of Mephi
