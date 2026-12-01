@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.dll
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Vitis HLS / hls4ml generated projects
+hls/
+trial_prj/
+dfx_runtime.txt
+.hls.failed
+build_stdout.log
+build_stderr.log
+vitis_hls.log
+
+# Vivado generated projects & build artifacts
+us_put_first_test/
+per_layer_test/
+*.runs/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.srcs/
+*.xpr
+*.lpr
+.Xil/
+*.dcp
+*.bit
+*.bin
+*.ltx
+*.pb
+*.wdf
+*.rpx
+*.str
+vivado*.log
+vivado*.jou
+webtalk*.log
+webtalk*.jou
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+# us_put: оставляем только конфиги ПЛИС, ограничения, документацию и результаты
+us_put/*
+!us_put/README.md
+
+!us_put/fpga/
+us_put/fpga/*
+!us_put/fpga/README.md
+!us_put/fpga/quant_table.csv
+!us_put/fpga/timing.xdc
+
+!us_put/model/
+us_put/model/*
+!us_put/model/per_layer.yaml
