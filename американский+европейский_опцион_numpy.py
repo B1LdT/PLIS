@@ -274,7 +274,7 @@ def s_star_counter(T_b, r_b, sigma_b, step_after_T, steps_before_T):
     recursion.cache_clear()
     return s_star_batch
 def boundary():
-    step = 500 
+    step = 500
     batch_size = 1000
     s_star_list = []
     try:
@@ -328,9 +328,27 @@ def convergence_between_numpy_and_quantlib():
             "output" : col,
             "mean" : np.mean(diff),
             "max" : np.max(diff)
-        })
+        })         
     transposed_rows = list(zip(*rows))
     small_df = pd.DataFrame(rows)
+    S, T, r, sigma = df_np["S"], df_np["T"], df_np["r"], df_np["sigma"]
+    price_sus = big_df["put_price"][big_df["put_price"] > 0.001]
+    delta_sus = big_df["delta"][big_df["delta"] > 0.01]
+    gamma_sus = big_df["gamma"][big_df["gamma"] > 0.01]
+    vega_sus = big_df["vega"][big_df["vega"] > 0.01]
+    sus_df = pd.DataFrame({
+        "S" : S,
+        "T" : T, 
+        "r" : r, 
+        "sigma" : sigma,
+        "price_sus" : price_sus,
+        "delta_sus" : delta_sus,
+        "gamma_sus" : gamma_sus,
+        "vega_sus" : vega_sus
+    })
+    cols_sus = ["price_sus", "delta_sus", "gamma_sus", "vega_sus"]
+    sus_df = sus_df.dropna(subset=cols_sus, how="all")
+    sus_df.to_csv("reference/numpy_quantlib_convergence_suspicios.csv", index=False, float_format="%.6f")
     big_df.to_csv("reference/numpy_quantlib_convergence.csv", index=False, float_format="%.6f")
     small_df.to_csv("reference/numpy_quantlib_convergence_summary.csv", index=False, float_format="%.6f")
 def is_match():
