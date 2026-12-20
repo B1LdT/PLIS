@@ -1,0 +1,28 @@
+input_layer_9:
+  Precision:
+    result: ap_fixed<18,3>
+dense_28:
+  ReuseFactor: 4
+  Precision:
+    weight: ap_fixed<24,6>
+    bias: ap_fixed<24,4>
+    accum: ap_fixed<32,10>
+    result: ap_fixed<18,3>
+dense_28_relu:
+  Precision:
+    result: ap_fixed<18,3>
+dense_29:
+  Precision:
+    weight: ap_fixed<24,5>
+    bias: ap_fixed<24,2>
+    accum: ap_fixed<32,11>
+    result: ap_fixed<22,7>
+dense_29_relu:
+  Precision:
+    result: ap_fixed<18,4>
+dense_30:
+  Precision:
+    weight: ap_fixed<24,5>
+    bias: ap_fixed<24,3>
+    accum: ap_fixed<32,11>
+    result: ap_fixed<24,5>
