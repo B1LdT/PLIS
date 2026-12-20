@@ -1,6 +1,17 @@
-# Отчёты Vitis HLS, RTL co-simulation и Vivado
+# Отчёты Vitis HLS, RTL co-simulation, Vivado и данные для графиков
 
-В этой папке хранятся исходные отчёты синтеза и трассировки, чтобы все цифры в [us_put/README.md](../../README.md) и [REPORT.md](../REPORT.md) были напрямую подтверждены логами инструментов.
+В этой папке хранятся исходные отчёты синтеза и трассировки, единые сводные таблицы и поточечные выгрузки предсказаний — всё, что нужно для независимой проверки и построения любых графиков к отчёту.
+
+## Готовые наборы данных для графиков
+
+| Файл / папка | Что внутри | Какие графики можно построить |
+| :--- | :--- | :--- |
+| [summary_all_runs.csv](summary_all_runs.csv) | Все `14` прогонов Vivado OOC (Этапы 1–4): ресурсы (`DSP`/`LUT`/`FF`/`BRAM`/`RAMB36`/`RAMB18`), тайминги (`WNS`/`TNS`/`WHS`/`WPWS`/`Fmax`), питание (`total`/`dynamic`/`static`/`T_j`), задержка, `II`, пропускная способность (`Млн/с`), `cosim` (`SHA-256`) и метрики точности | Pareto-фронты (`DSP vs Latency`, `Power vs Throughput`), диаграммы загрузки кристалла, история закрытия `200 МГц` (`WNS`/`TNS`), сравнение Этапов 1–4 |
+| [quant_sweep_all.csv](quant_sweep_all.csv) | Все `30` конфигураций сетки квантизации (`ap_fixed<W, I>` и `per_layer`) по Этапам 1–4: `overflow_ok`, `quant_*` и `total_*` (`MAE`, `RMSE`, `Max`) по `price`, `delta`, `gamma`, `vega`, а также оценки Vitis HLS | Кривые «разрядность → ошибка», сравнение единой сетки vs `per_layer`, падение ошибки по этапам, демонстрация переполнения при `I <= 6` |
+| `<run>/hls_predictions.csv` | `1 000` тестовых точек (`S,T,sigma,r`, `true_*`, `keras_*`, `hls_*`; на Этапах 2–3 также `near_boundary`) для всех сборок Этапов 2–4 | Parity plots (`true` vs `keras` vs `hls`), гистограммы/CDF ошибок, карты ошибок по `(S, T)` и `(S, sigma)`, сравнение `near_boundary == 1` vs остальные точки |
+| `sweeps/` | `1 000`-точечные предсказания для сетки `relu64x64` (`<16,6>`, `<18,7>`, `<20,7>`, `<24,7>`) и баз `<24,7>` Этапа 3, плюс сводные таблицы проверки `relu32x32_new` на `50 000` точках (`*_50k_*_summary.csv`) | Поточечная визуализация переполнения `<16,6>` и деградации `<24,7> → <20,7> → <18,7>` vs `per_layer`, подтверждение стабильности на `50k` точках |
+
+*(Дополнительно локально в `hls/relu32x32_new_csim50k/prj_per_layer/hls_predictions.csv` и `hls/relu32x32_new_profile/prj_ap_fixed_24_7/hls_predictions.csv` лежат полные `50 000`-точечные CSV по ~11.4 МБ; в git они не добавлены из-за объёма.)*
 
 ## Текущая структура
 
@@ -37,6 +48,7 @@
 * `csim_results.log` и `rtl_cosim_results.log` — побайтово сверенные логи (`SHA-256`);
 * `hls4ml_config.yml` — конфигурация `hls4ml`;
 * `ooc_clock.xdc` — ограничение тактового сигнала для OOC-прогона;
-* `timing_summary_routed.rpt`, `utilization_placed.rpt`, `power_routed.rpt` — отчёты Vivado 2025.2 (Out-of-Context).
+* `timing_summary_routed.rpt`, `utilization_placed.rpt`, `power_routed.rpt` — отчёты Vivado 2025.2 (Out-of-Context);
+* `hls_predictions.csv` *(Этапы 2–4)* — `1 000` строк для сквозной сверки и графиков (`S,T,sigma,r`, `true_*`, `keras_*`, `hls_*`; в Этапах 2–3 также `near_boundary`). Для `relu64x64` файлы у `rf32` и `rf64`/`rf64_clk4` в пределах одного этапа побайтово идентичны.
 
 *(В папках `*_opt/` лежат только отчёты повторной трассировки Vivado и `ooc_clock.xdc`, так как исходный RTL/HLS не менялся.)*

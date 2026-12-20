@@ -16,7 +16,7 @@
 * **Порядок входов модели:** `S` ($S/K \in [0.7, 1.3]$), `T` ($[0.05, 2.0]$), `sigma` ($[0.1, 0.6]$), `r` ($[0.0, 0.1]$).
   * *Важно:* в исходном CSV-датасете (`us_put_testdataset.csv`) ставка стоит **перед** волатильностью (`S,T,r,sigma`), поэтому в `make_ip.py` столбцы выбираются явно по имени (`--input-cols S,T,sigma,r`).
 * **Порядок выходов модели:** `price`, `delta`, `gamma`, `vega`.
-* **Нормировка входов:** во всех проверенных моделях `american_put_models` масштабирование встроено внутрь сети (внешняя стандартизация не требуется; если в новой модели оно будет вынесено наружу, `make_ip.py` поддерживает `--scaler <scaler.json>`).
+* **Нормировка входов:** во всех проверенных моделях (`american_put_models`, `max_errors_models`, `american_put_final`) масштабирование встроено внутрь сети (внешняя стандартизация не требуется; если в новой модели оно будет вынесено наружу, `make_ip.py` поддерживает `--scaler <scaler.json>`).
 * **Интерфейс:** потоковый `AXI4-Stream` (`io_type='io_stream'`) — позволяет подключать ядро к DMA в Zynq и избегает нехватки физических выводов корпуса.
 * **Инструменты:** `hls4ml 1.0.0`, `Vitis HLS 2025.2`, `xsim`, `Vivado 2025.2`.
 
@@ -34,7 +34,7 @@
    * **Выход второго скрытого слоя до ReLU:** оставлен в **`ap_fixed<22,7>`**, чтобы без переполнения покрыть глубокие отрицательные значения (`-46.64` ... `-48.71`).
    * **Аккумуляторы:** `32` бита (`<32,10>` / `<32,11>`).
 4. **Устранение узкого места `rf_gt_nin` на входном слое (`ReuseFactor: 4`).** Поскольку у сети всего `n_in = 4` входа, при общем `ReuseFactor > 4` `hls4ml` переводит первый слой на шаблон `dense_resource_rf_gt_nin_rem0` с критическим путём `10.516 нс` (~`95 МГц`). Фиксация `ReuseFactor: 4` на первом слое переключает его на `dense_resource_rf_leq_nin` (`5.356 нс` в HLS) и открывает дорогу к честным **`200 МГц`**.
-5. **Синтез Vitis HLS и C/RTL co-simulation (`xsim`).** Для финальных кандидатов выполнены полный синтез (с оценкой ресурсов, `Latency`, `II` и `est_clock_ns`) и RTL-со-симуляция на `1 000` точках `us_put_testdataset.csv` с **побайтовой сверкой `SHA-256`** файлов `csim_results.log` и `rtl_cosim_results.log` (во всех четырёх новых прогонах — `Verilog | Pass`, совпадение `True`).
+5. **Синтез Vitis HLS и C/RTL co-simulation (`xsim`).** Для финальных кандидатов выполнены полный синтез (с оценкой ресурсов, `Latency`, `II` и `est_clock_ns`) и RTL-со-симуляция на `1 000` точках тестового датасета с **побайтовой сверкой `SHA-256`** файлов `csim_results.log` и `rtl_cosim_results.log` (во всех десяти прогонах Этапов 2–4 — `Verilog | Pass`, совпадение `True`).
 6. **Имплементация в Vivado 2025.2 в режиме Out-of-Context (OOC).** Изолированное ядро `myproject` проходит `synth_design -mode out_of_context` → `opt_design` → `place_design` → `phys_opt_design` → `route_design` с ограничением `create_clock -period 5.000 -name ap_clk [get_ports ap_clk]`. Режим OOC убирает фиктивные задержки буферов ввода-вывода (`IBUF`/`OBUF`) и даёт реальные значения `WNS`, `WHS`, ресурсов и энергопотребления.
 7. **Оптимизация high-fanout и защита от пропажи `*.dat`.** Для крупных моделей `relu64x64` дополнительно разработаны:
    * [fpga/vivado_ooc_opt.tcl](fpga/vivado_ooc_opt.tcl) — `-fanout_limit 100`, `ExtraNetDelay_high`, `AggressiveFanoutOpt`, `Explore` и жёсткая проверка наличия `*.dat`;
@@ -125,7 +125,7 @@
 
 ### 4.3. Итоговые характеристики после Place & Route (`xc7z020clg400-1`, `200 МГц` / `5.000 нс`)
 
-Все три финальных кандидата **полностью закрывают `200 МГц`** (`WNS > 0`, `TNS = 0`, `WHS > 0`) и проходят побайтовую сверку C/RTL co-simulation:
+Все три итоговых кандидата Этапа 2 **полностью закрывают `200 МГц`** (`WNS > 0`, `TNS = 0`, `WHS > 0`) и проходят побайтовую сверку C/RTL co-simulation:
 
 | Метрика | `relu32x32_new_rf8` (`RF=4/8/8`) | `relu64x64_rf32_opt` (`RF=4/32/32`) | `relu64x64_rf64_clk4` (`RF=4/64/64`, HLS `4.0 нс`) |
 | :--- | :---: | :---: | :---: |
@@ -152,9 +152,9 @@
 | `relu64x64_rf64_opt` | `vivado_ooc_fanout_opt.tcl` (`MAX_FANOUT 32`) | `−0.031 нс` | `−0.069 нс` (`4`) | `132` | `20` | `1.040 W` | `Fmax ≈ 198.8 МГц` (дефицит снижен в 9×) |
 | **`relu64x64_rf64_clk4`** | `HLS --clock-ns 4.0` + `vivado_ooc.tcl` (`5.0 нс`) | **`+0.004 нс`** | **`0.000`** (`0`) | **`132`** | **`20`** | **`1.255 W`** | **Closed 200 МГц**, `+1` такт задержки (`445 нс`) |
 
-### Выводы для выбора конфигурации (в итоговый отчёт)
+### Выводы по Этапу 2
 
-* **`relu32x32_new_rf8`** — лучший баланс скорости (`170 нс`, `~9.09 млн/с`, в **5.9×** быстрее бюджета `1 мкс`), памяти (`7.5` BRAM), логики (`~19%`) и энергопотребления (`1.080 W`) при обоих пройденных порогах точности.
+* **`relu32x32_new_rf8`** — минимальная задержка (`170 нс`, `~9.09 млн/с`, в **5.9×** быстрее бюджета `1 мкс`), память (`7.5` BRAM), логика (`~19%`) и энергопотребление (`1.080 W`) при обоих пройденных порогах точности.
 * **`relu64x64_rf32_opt`** — максимальная точность на всех 4 выходах (`price MAE = 0.000766`, −15% к `32×32`) при `285 нс` (`~4.44 млн/с`), но занимает `91%` DSP (`200/220`) и потребляет `1.734 W`.
 * **`relu64x64_rf64_clk4`** — **та же максимальная точность**, но освобождает **`40%` DSP** (`132/220`), использует меньше BRAM (`20` против `35`) и потребляет `1.255 W` при задержке `445 нс` (в **2.25×** быстрее бюджета `1 мкс`).
 
@@ -202,7 +202,7 @@
 | Vivado Hold `WHS` / `WPWS` | `+0.098` / `+1.520 нс` | `+0.096` / `+1.520 нс` | `+0.058` / `+1.520 нс` |
 | **DSP48E1** (из `220`) | `176` (`80.00%`) | `200` (`90.91%`) | **`132` (`60.00%`)** |
 | **BRAM Tile** (из `140`) | **`7`** (`5.00%`: `6×36K + 2×18K`) | `35` (`25.00%`: `34×36K + 2×18K`) | `20` (`14.29%`: `19×36K + 2×18K`) |
-| **Slice LUT** (из `53 200`) | **`10 009` (`18.81%`)** | `15 813` (`29.72%`) | `13 436`–`13 439` (`25.26%`) |
+| **Slice LUT** (из `53 200`) | **`10 009` (`18.81%`)** | `15 813` (`29.72%`) | `13 439` (`25.26%`) |
 | **Slice FF** (из `106 400`) | **`20 640` (`19.40%`)** | `32 359` (`30.41%`) | `27 338` (`25.69%`) |
 | **On-Chip Power** (`T_j`) | **`1.095 W`** (`37.6 °C`) | `1.760 W` (`45.3 °C`) | `1.219 W` (`39.1 °C`) |
 | **Latency** (`5.0 нс`/такт) | **`33–34` такта = `170 нс`** | `56–57` тактов = `285 нс` | `88–89` тактов = `445 нс` |
@@ -210,8 +210,6 @@
 | **Пиковая пропускная способность** | **`~9.09 млн/с`** | `~4.44 млн/с` | `~2.60 млн/с` |
 
 *\*Примечание по `relu64x64_maxerr_rf64_clk4`:* с базовым `vivado_ooc.tcl` было `WNS = −0.203 нс` (`8` failing, `TNS = −0.626 нс`, `1.218 W`); после прогона `vivado_ooc_fanout_opt.tcl` с `__none__` дефицит сократился в 4× до `WNS = −0.049 нс` (`3` failing: `config6` `data_35_val50_phi_reg_2119_reg[14]` → `a_reg_3067_reg[14]` и два пути с `config4` `ir_reg_1107_pp0_iter1_reg_reg[0]` `fo=128`). При необходимости закрыть `200 МГц` с запасом достаточно запустить `vivado_ooc_fanout_opt.tcl` с `max_fanout=16` и паттерном `"*ir_reg_*_reg*"` — пересборку HLS выполнять не нужно.
-
-*Важное наблюдение по запуску:* при одновременном запуске нескольких `make_ip.py` с `--append` в один `--table` возможна гонка записи CSV — для каждого параллельного прогона лучше задавать отдельный файл таблицы.
 
 ---
 
@@ -223,7 +221,7 @@
 * **`relu32x32`** (`input_layer_18`, `dense_54..56`) — [model/per_layer_relu32x32_maxerr.yaml](model/per_layer_relu32x32_maxerr.yaml) (`dense_54` с `ReuseFactor: 4`, `dense_54.result` `<19,4>`, `dense_55.result` `<22,7>`).
 * **`relu64x64`** (`input_layer_17`, `dense_51..53`) — [model/per_layer_relu64x64_maxerr.yaml](model/per_layer_relu64x64_maxerr.yaml) (`dense_51` с `ReuseFactor: 4`, `dense_51.result` `<19,4>`, `dense_52.result` `<22,7>`).
 * **Стресс-проверка диапазонов:** на **`250 081` точке** (`50k` из датасета + `200k` случайных по всему кубу `[0.7, 1.3] × [0.05, 2.0] × [0.1, 0.6] × [0.0, 0.1]` + сетка `3⁴ = 81`) и по точной аналитической границе первого слоя переполнений нет (`overflow_ok = True`). Самые плотные места: выход ReLU первого слоя (`90%` от `<18,3>`: `3.582` / `3.590` vs `4.0`), `dense_54.bias` (`87%` от `<24,4>`: `-6.973` vs `-8.0`) и выходной слой (`83%` / `80%` от `<24,5>`). Второй скрытый слой до ReLU уходит до `-48.28` / `-48.30` (`75%` от `<22,7>`).
-* Сводная таблица HLS + C-sim + cosim: [fpga/quant_table_final.csv](fpga/quant_table_final.csv) (и раздельные таблицы `quant_table_final_32_rf8.csv`, `quant_table_final_64_rf32.csv`, `quant_table_final_64_rf64.csv`).
+* Сводная таблица HLS + C-sim + cosim: [fpga/quant_table_final.csv](fpga/quant_table_final.csv).
 
 ### 6.1. Полная точность (`1 000` точек обновлённого тестового датасета)
 
@@ -266,11 +264,13 @@
 
 *Примечание по закрытию таймингов:* для `relu64x64_final_rf64_clk4` сработала более агрессивная прицельная репликация в `vivado_ooc_fanout_opt.tcl` (`max_fanout = 16`, паттерн `"*ir_reg_*_reg*"`), что позволило закрыть `200 МГц` (`WNS = +0.009 нс`, `TNS = 0.000`).
 
-### Выводы для финального выбора конфигурации
+### Сравнение трёх финальных кандидатов (фаворитов)
+
+Окончательная конфигурация пока не выбрана — все три варианта проходят пороги точности, закрывают `200 МГц` и укладываются в `< 1 мкс`, различаясь соотношением «точность / скорость / ресурсы»:
 
 * **`relu32x32_final_rf8`** — максимальная скорость (`170 нс`, `~9.09 млн/с`, в **5.9×** быстрее бюджета `1 мкс`), минимальный расход памяти (`7` BRAM), логики (`~19%`) и энергии (`1.103 W`).
-* **`relu64x64_final_rf32_opt`** — максимальная точность (`price MAE = 0.000569`, `delta MAE = 0.004912`) при `285 нс` (`~4.44 млн/с`), но занимает `90.9%` DSP (`200/220`) и потребляет `1.759 W`.
-* **`relu64x64_final_rf64_clk4`** — **та же максимальная точность и закрытые `200 МГц`**, при этом освобождает `40%` DSP (`132/220`), использует `20` BRAM и потребляет `1.263 W` при задержке `445 нс` (в **2.25×** быстрее бюджета `1 мкс`).
+* **`relu64x64_final_rf32_opt`** — более высокая точность (`price MAE = 0.000569`, `delta MAE = 0.004912`) при `285 нс` (`~4.44 млн/с`), но занимает `90.9%` DSP (`200/220`), `35.5` BRAM и потребляет `1.759 W`.
+* **`relu64x64_final_rf64_clk4`** — та же точность и закрытые `200 МГц`, но освобождает `40%` DSP (`132/220`), использует `20` BRAM и потребляет `1.263 W` при задержке `445 нс` (в **2.25×** быстрее бюджета `1 мкс`).
 
 ---
 
@@ -287,21 +287,25 @@
 * `us_put/fpga/quant_table_final.csv` — итоговая таблица Этапа 4 (`american_put_final`: `RF=8/32/64`).
 * `us_put/fpga/timing.xdc` — ограничение `create_clock -period 5.000 [get_ports ap_clk]`.
 * `us_put/fpga/vivado_ooc.tcl`, `vivado_ooc_opt.tcl`, `vivado_ooc_fanout_opt.tcl` — скрипты Vivado OOC.
-* `us_put/fpga/reports/` — сохранённые исходные отчёты Vitis HLS, `xsim` (`csim_results.log`, `rtl_cosim_results.log`, `myproject_cosim.rpt`), `hls4ml_config.yml` и Vivado (`timing_summary_routed.rpt`, `utilization_placed.rpt`, `power_routed.rpt`); см. [fpga/reports/README.md](fpga/reports/README.md).
+* `us_put/fpga/reports/` — сохранённые исходные отчёты Vitis HLS, `xsim` (`csim_results.log`, `rtl_cosim_results.log`, `myproject_cosim.rpt`), `hls4ml_config.yml`, Vivado (`timing_summary_routed.rpt`, `utilization_placed.rpt`, `power_routed.rpt`), а также готовые данные для графиков: `summary_all_runs.csv` (`14` сборок OOC), `quant_sweep_all.csv` (`30` конфигураций), `hls_predictions.csv` для Этапов 2–4 и `sweeps/` (сетка `ap_fixed` и сводки на `50k` точках); см. [fpga/reports/README.md](fpga/reports/README.md).
 * `us_put/model/per_layer.yaml`, `per_layer_relu32x32_new.yaml`, `per_layer_relu64x64.yaml`, `per_layer_relu32x32_maxerr.yaml`, `per_layer_relu64x64_maxerr.yaml` — конфиги послойной разрядности.
 
 ### Локальные файлы (исключены через `.gitignore`)
 
-* `us_put/american_put_models/` — архив обученных моделей Keras и ноутбуков (хранятся отдельно у Феди / на Drive).
+* `us_put/american_put_models/` — архив обученных моделей Keras и ноутбуков (хранятся отдельно на Google Drive).
 * `us_put/max_errors_models/` — дообученные модели Этапа 3 (`relu32x32.keras`, `relu64x64.keras`, `max_error_report.pdf`).
 * `us_put/american_put_final/` — финальные дообученные модели Этапа 4 (`relu32x32.keras`, `relu64x64.keras`, `finetuning_report.pdf`).
-* `us_put/fpga/quant_table_final_*.csv` — раздельные промежуточные таблицы параллельных запусков Этапа 4 (объединены в `quant_table_final.csv`).
-* `us_put/test_dataset/us_put_testdataset.csv`, `us_put/test_dataset/american_put_dataset.csv` — тестовые выборки по `1 000` точек.
+* `us_put/test_dataset/american_put_dataset.csv` — актуальная тестовая выборка Этапа 4 (`1 000` точек, без столбца `near_boundary`; прежний `us_put_testdataset.csv` и версия Этапа 3 с `near_boundary` хранятся в архиве).
 * `hls/` — сгенерированные проекты Vitis HLS, IP-блоки (`impl/ip`) и выгрузки `hls_predictions.csv` для сквозной проверки.
 
 ---
 
 ## 8. Как воспроизвести текущие сборки
+
+> **Примечания по запуску:**
+> * В командах ниже предполагается, что `vivado` доступен в `PATH` (на Windows можно указать полный путь, например `"C:\AMDDesignTools\2025.2\Vivado\bin\vivado.bat"`). Все Tcl-скрипты `vivado_ooc*.tcl` сами создают выходной каталог.
+> * При параллельном запуске нескольких `make_ip.py` не указывайте один общий `--table ... --append` (возможна гонка записи CSV) — пишите в отдельные файлы и объединяйте после завершения.
+> * Команды Этапов 2–3 требуют соответствующих архивных версий тестового CSV (`us_put_testdataset.csv` для Этапа 2 и версия `american_put_dataset.csv` с `near_boundary` для Этапа 3).
 
 ### `relu32x32_new_rf8` (`200 МГц`, `WNS = +0.118 нс`)
 
@@ -313,14 +317,14 @@ vivado -mode batch -source us_put/fpga/vivado_ooc.tcl -tclargs hls/relu32x32_new
 ### `relu64x64_rf32_opt` (`200 МГц`, `WNS = +0.099 нс`)
 
 ```bash
-python make_ip.py --model us_put/american_put_models/model/best_by_architecture/relu64x64.keras --points us_put/test_dataset/us_put_testdataset.csv --input-cols S,T,sigma,r --per-layer us_put/model/per_layer_relu64x64.yaml --reuse 32 --strategy Resource --clock-ns 5.0 --out hls/relu64x64_rf32 --table us_put/fpga/quant_table_64x64.csv --append --no-profile --synth --cosim --export --pred-out hls/relu64x64_rf32/prj_per_layer/hls_predictions.csv --save-reports us_put/fpga/reports/relu64x64_rf32
+python make_ip.py --model us_put/american_put_models/model/best_by_architecture/relu64x64.keras --points us_put/test_dataset/us_put_testdataset.csv --input-cols S,T,sigma,r --per-layer us_put/model/per_layer_relu64x64.yaml --reuse 32 --strategy Resource --clock-ns 5.0 --out hls/relu64x64_rf32 --table us_put/fpga/quant_table_64x64.csv --append --no-profile --synth --cosim --export --pred-out hls/relu64x64_rf32/hls_predictions.csv --save-reports us_put/fpga/reports/relu64x64_rf32
 vivado -mode batch -source us_put/fpga/vivado_ooc_opt.tcl -tclargs hls/relu64x64_rf32/prj_per_layer/myproject_prj/solution1/impl/verilog us_put/fpga/reports/relu64x64_rf32_opt 5.000 100
 ```
 
 ### `relu64x64_rf64_clk4` (`200 МГц`, `WNS = +0.004 нс`, `132` DSP)
 
 ```bash
-python make_ip.py --model us_put/american_put_models/model/best_by_architecture/relu64x64.keras --points us_put/test_dataset/us_put_testdataset.csv --input-cols S,T,sigma,r --per-layer us_put/model/per_layer_relu64x64.yaml --reuse 64 --strategy Resource --clock-ns 4.0 --out hls/relu64x64_rf64_clk4 --table us_put/fpga/quant_table_64x64.csv --append --no-profile --synth --cosim --export --pred-out hls/relu64x64_rf64_clk4/prj_per_layer/hls_predictions.csv --save-reports us_put/fpga/reports/relu64x64_rf64_clk4
+python make_ip.py --model us_put/american_put_models/model/best_by_architecture/relu64x64.keras --points us_put/test_dataset/us_put_testdataset.csv --input-cols S,T,sigma,r --per-layer us_put/model/per_layer_relu64x64.yaml --reuse 64 --strategy Resource --clock-ns 4.0 --out hls/relu64x64_rf64_clk4 --table us_put/fpga/quant_table_64x64.csv --append --no-profile --synth --cosim --export --pred-out hls/relu64x64_rf64_clk4/hls_predictions.csv --save-reports us_put/fpga/reports/relu64x64_rf64_clk4
 vivado -mode batch -source us_put/fpga/vivado_ooc.tcl -tclargs hls/relu64x64_rf64_clk4/prj_per_layer/myproject_prj/solution1/impl/verilog us_put/fpga/reports/relu64x64_rf64_clk4 5.000
 ```
 
@@ -328,45 +332,42 @@ vivado -mode batch -source us_put/fpga/vivado_ooc.tcl -tclargs hls/relu64x64_rf6
 
 ```bash
 python make_ip.py --model us_put/max_errors_models/relu32x32.keras --points us_put/test_dataset/american_put_dataset.csv --input-cols S,T,sigma,r --per-layer us_put/model/per_layer_relu32x32_maxerr.yaml --reuse 8 --strategy Resource --clock-ns 5.0 --out hls/relu32x32_maxerr_rf8 --table us_put/fpga/quant_table_maxerr.csv --append --no-profile --synth --cosim --export --pred-out hls/relu32x32_maxerr_rf8/hls_predictions.csv --save-reports us_put/fpga/reports/relu32x32_maxerr_rf8
-"C:\AMDDesignTools\2025.2\Vivado\bin\vivado.bat" -mode batch -source us_put/fpga/vivado_ooc.tcl -tclargs hls/relu32x32_maxerr_rf8/prj_per_layer/myproject_prj/solution1/impl/verilog us_put/fpga/reports/relu32x32_maxerr_rf8 5.000
+vivado -mode batch -source us_put/fpga/vivado_ooc.tcl -tclargs hls/relu32x32_maxerr_rf8/prj_per_layer/myproject_prj/solution1/impl/verilog us_put/fpga/reports/relu32x32_maxerr_rf8 5.000
 ```
 
 ### `relu64x64_maxerr_rf32_opt` (Этап 3, `200 МГц`, `WNS = +0.066 нс`)
 
 ```bash
-python make_ip.py --model us_put/max_errors_models/relu64x64.keras --points us_put/test_dataset/american_put_dataset.csv --input-cols S,T,sigma,r --per-layer us_put/model/per_layer_relu64x64_maxerr.yaml --reuse 32 --strategy Resource --clock-ns 5.0 --out hls/relu64x64_maxerr_rf32 --table us_put/fpga/quant_table_maxerr.csv --append --no-profile --synth --cosim --export --pred-out hls/relu64x64_maxerr_rf32/prj_per_layer/hls_predictions.csv --save-reports us_put/fpga/reports/relu64x64_maxerr_rf32
-"C:\AMDDesignTools\2025.2\Vivado\bin\vivado.bat" -mode batch -source us_put/fpga/vivado_ooc_opt.tcl -tclargs hls/relu64x64_maxerr_rf32/prj_per_layer/myproject_prj/solution1/impl/verilog us_put/fpga/reports/relu64x64_maxerr_rf32_opt 5.000 100
+python make_ip.py --model us_put/max_errors_models/relu64x64.keras --points us_put/test_dataset/american_put_dataset.csv --input-cols S,T,sigma,r --per-layer us_put/model/per_layer_relu64x64_maxerr.yaml --reuse 32 --strategy Resource --clock-ns 5.0 --out hls/relu64x64_maxerr_rf32 --table us_put/fpga/quant_table_maxerr.csv --append --no-profile --synth --cosim --export --pred-out hls/relu64x64_maxerr_rf32/hls_predictions.csv --save-reports us_put/fpga/reports/relu64x64_maxerr_rf32
+vivado -mode batch -source us_put/fpga/vivado_ooc_opt.tcl -tclargs hls/relu64x64_maxerr_rf32/prj_per_layer/myproject_prj/solution1/impl/verilog us_put/fpga/reports/relu64x64_maxerr_rf32_opt 5.000 100
 ```
 
 ### `relu64x64_maxerr_rf64_clk4` (Этап 3, `Fmax ≈ 198.1 МГц`, `132` DSP)
 
 ```bash
-python make_ip.py --model us_put/max_errors_models/relu64x64.keras --points us_put/test_dataset/american_put_dataset.csv --input-cols S,T,sigma,r --per-layer us_put/model/per_layer_relu64x64_maxerr.yaml --reuse 64 --strategy Resource --clock-ns 4.0 --out hls/relu64x64_maxerr_rf64_clk4 --table us_put/fpga/quant_table_maxerr.csv --append --no-profile --synth --cosim --export --pred-out hls/relu64x64_maxerr_rf64_clk4/prj_per_layer/hls_predictions.csv --save-reports us_put/fpga/reports/relu64x64_maxerr_rf64_clk4
-"C:\AMDDesignTools\2025.2\Vivado\bin\vivado.bat" -mode batch -source us_put/fpga/vivado_ooc_fanout_opt.tcl -tclargs hls/relu64x64_maxerr_rf64_clk4/prj_per_layer/myproject_prj/solution1/impl/verilog us_put/fpga/reports/relu64x64_maxerr_rf64_clk4 5.000 32 __none__
+python make_ip.py --model us_put/max_errors_models/relu64x64.keras --points us_put/test_dataset/american_put_dataset.csv --input-cols S,T,sigma,r --per-layer us_put/model/per_layer_relu64x64_maxerr.yaml --reuse 64 --strategy Resource --clock-ns 4.0 --out hls/relu64x64_maxerr_rf64_clk4 --table us_put/fpga/quant_table_maxerr.csv --append --no-profile --synth --cosim --export --pred-out hls/relu64x64_maxerr_rf64_clk4/hls_predictions.csv --save-reports us_put/fpga/reports/relu64x64_maxerr_rf64_clk4
+vivado -mode batch -source us_put/fpga/vivado_ooc_fanout_opt.tcl -tclargs hls/relu64x64_maxerr_rf64_clk4/prj_per_layer/myproject_prj/solution1/impl/verilog us_put/fpga/reports/relu64x64_maxerr_rf64_clk4 5.000 32 __none__
 ```
 
 ### `relu32x32_final_rf8` (Этап 4, `200 МГц`, `WNS = +0.112 нс`)
 
-```cmd
-mkdir "us_put\fpga\reports\relu32x32_final_rf8" 2>nul & python make_ip.py --model us_put/american_put_final/relu32x32.keras --points us_put/test_dataset/american_put_dataset.csv --input-cols S,T,sigma,r --per-layer us_put/model/per_layer_relu32x32_maxerr.yaml --reuse 8 --strategy Resource --clock-ns 5.0 --out hls/relu32x32_final_rf8 --table us_put/fpga/quant_table_final_32_rf8.csv --no-profile --synth --cosim --export --pred-out hls/relu32x32_final_rf8/hls_predictions.csv --save-reports us_put/fpga/reports/relu32x32_final_rf8 && "C:\AMDDesignTools\2025.2\Vivado\bin\vivado.bat" -mode batch -log us_put/fpga/reports/relu32x32_final_rf8/vivado.log -journal us_put/fpga/reports/relu32x32_final_rf8/vivado.jou -source us_put/fpga/vivado_ooc.tcl -tclargs hls/relu32x32_final_rf8/prj_per_layer/myproject_prj/solution1/impl/verilog us_put/fpga/reports/relu32x32_final_rf8 5.000
+```bash
+python make_ip.py --model us_put/american_put_final/relu32x32.keras --points us_put/test_dataset/american_put_dataset.csv --input-cols S,T,sigma,r --per-layer us_put/model/per_layer_relu32x32_maxerr.yaml --reuse 8 --strategy Resource --clock-ns 5.0 --out hls/relu32x32_final_rf8 --table us_put/fpga/quant_table_final.csv --append --no-profile --synth --cosim --export --pred-out hls/relu32x32_final_rf8/hls_predictions.csv --save-reports us_put/fpga/reports/relu32x32_final_rf8
+vivado -mode batch -source us_put/fpga/vivado_ooc.tcl -tclargs hls/relu32x32_final_rf8/prj_per_layer/myproject_prj/solution1/impl/verilog us_put/fpga/reports/relu32x32_final_rf8 5.000
 ```
 
 ### `relu64x64_final_rf32_opt` (Этап 4, `200 МГц`, `WNS = +0.019 нс`)
 
-```cmd
-mkdir "us_put\fpga\reports\relu64x64_final_rf32_opt" 2>nul & python make_ip.py --model us_put/american_put_final/relu64x64.keras --points us_put/test_dataset/american_put_dataset.csv --input-cols S,T,sigma,r --per-layer us_put/model/per_layer_relu64x64_maxerr.yaml --reuse 32 --strategy Resource --clock-ns 5.0 --out hls/relu64x64_final_rf32 --table us_put/fpga/quant_table_final_64_rf32.csv --no-profile --synth --cosim --export --pred-out hls/relu64x64_final_rf32/hls_predictions.csv --save-reports us_put/fpga/reports/relu64x64_final_rf32 && "C:\AMDDesignTools\2025.2\Vivado\bin\vivado.bat" -mode batch -log us_put/fpga/reports/relu64x64_final_rf32_opt/vivado.log -journal us_put/fpga/reports/relu64x64_final_rf32_opt/vivado.jou -source us_put/fpga/vivado_ooc_opt.tcl -tclargs hls/relu64x64_final_rf32/prj_per_layer/myproject_prj/solution1/impl/verilog us_put/fpga/reports/relu64x64_final_rf32_opt 5.000 100
+```bash
+python make_ip.py --model us_put/american_put_final/relu64x64.keras --points us_put/test_dataset/american_put_dataset.csv --input-cols S,T,sigma,r --per-layer us_put/model/per_layer_relu64x64_maxerr.yaml --reuse 32 --strategy Resource --clock-ns 5.0 --out hls/relu64x64_final_rf32 --table us_put/fpga/quant_table_final.csv --append --no-profile --synth --cosim --export --pred-out hls/relu64x64_final_rf32/hls_predictions.csv --save-reports us_put/fpga/reports/relu64x64_final_rf32
+vivado -mode batch -source us_put/fpga/vivado_ooc_opt.tcl -tclargs hls/relu64x64_final_rf32/prj_per_layer/myproject_prj/solution1/impl/verilog us_put/fpga/reports/relu64x64_final_rf32_opt 5.000 100
 ```
 
 ### `relu64x64_final_rf64_clk4` (Этап 4, `200 МГц`, `WNS = +0.009 нс`, `132` DSP)
 
-```cmd
-mkdir "us_put\fpga\reports\relu64x64_final_rf64_clk4" 2>nul & python make_ip.py --model us_put/american_put_final/relu64x64.keras --points us_put/test_dataset/american_put_dataset.csv --input-cols S,T,sigma,r --per-layer us_put/model/per_layer_relu64x64_maxerr.yaml --reuse 64 --strategy Resource --clock-ns 4.0 --out hls/relu64x64_final_rf64_clk4 --table us_put/fpga/quant_table_final_64_rf64.csv --no-profile --synth --cosim --export --pred-out hls/relu64x64_final_rf64_clk4/hls_predictions.csv --save-reports us_put/fpga/reports/relu64x64_final_rf64_clk4 && "C:\AMDDesignTools\2025.2\Vivado\bin\vivado.bat" -mode batch -log us_put/fpga/reports/relu64x64_final_rf64_clk4/vivado.log -journal us_put/fpga/reports/relu64x64_final_rf64_clk4/vivado.jou -source us_put/fpga/vivado_ooc_fanout_opt.tcl -tclargs hls/relu64x64_final_rf64_clk4/prj_per_layer/myproject_prj/solution1/impl/verilog us_put/fpga/reports/relu64x64_final_rf64_clk4 5.000 16 "*ir_reg_*_reg*"
-```
-
-Объединение трёх таблиц после параллельного запуска:
-
-```cmd
-python -c "import pandas as pd; files=['us_put/fpga/quant_table_final_32_rf8.csv','us_put/fpga/quant_table_final_64_rf32.csv','us_put/fpga/quant_table_final_64_rf64.csv']; pd.concat([pd.read_csv(f) for f in files], ignore_index=True).to_csv('us_put/fpga/quant_table_final.csv', index=False)"
+```bash
+python make_ip.py --model us_put/american_put_final/relu64x64.keras --points us_put/test_dataset/american_put_dataset.csv --input-cols S,T,sigma,r --per-layer us_put/model/per_layer_relu64x64_maxerr.yaml --reuse 64 --strategy Resource --clock-ns 4.0 --out hls/relu64x64_final_rf64_clk4 --table us_put/fpga/quant_table_final.csv --append --no-profile --synth --cosim --export --pred-out hls/relu64x64_final_rf64_clk4/hls_predictions.csv --save-reports us_put/fpga/reports/relu64x64_final_rf64_clk4
+vivado -mode batch -source us_put/fpga/vivado_ooc_fanout_opt.tcl -tclargs hls/relu64x64_final_rf64_clk4/prj_per_layer/myproject_prj/solution1/impl/verilog us_put/fpga/reports/relu64x64_final_rf64_clk4 5.000 16 "*ir_reg_*_reg*"
 ```
 
 ### Шаблон под новую финальную модель
@@ -382,4 +383,4 @@ python -c "import pandas as pd; files=['us_put/fpga/quant_table_final_32_rf8.csv
 
 * ✅ Этап 4 (`us_put/american_put_final`: `relu32x32_final_rf8`, `relu64x64_final_rf32_opt`, `relu64x64_final_rf64_clk4`) полностью выполнен: подтверждены отсутствие переполнений на `250 081` точке, `Verilog | Pass` (`SHA-256` ✓), закрытие `200 МГц` в Vivado OOC и экспорт IP-блоков (`impl/ip`).
 * ✅ Финальные таблицы и описания обновлены в этом README и в [fpga/REPORT.md](fpga/REPORT.md).
-* Опционально: передать `hls/relu*_final_*/hls_predictions.csv` для сквозной сверки «эталон → Keras → HLS/RTL» (и при необходимости добавить `quant_table_final.csv` в исключения `.gitignore` для фиксации в репозитории).
+* ✅ Подготовлен полный комплект данных для графиков и сквозной сверки «эталон → Keras → HLS/RTL» в `us_put/fpga/reports/`: `summary_all_runs.csv`, `quant_sweep_all.csv`, поточечные `hls_predictions.csv` для Этапов 2–4 и папка `sweeps/`.
