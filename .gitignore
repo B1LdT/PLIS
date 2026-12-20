@@ -57,6 +57,7 @@ us_put/fpga/*
 !us_put/fpga/quant_table_new.csv
 !us_put/fpga/quant_table_64x64.csv
 !us_put/fpga/quant_table_maxerr.csv
+!us_put/fpga/quant_table_final.csv
 !us_put/fpga/timing.xdc
 !us_put/fpga/vivado_ooc.tcl
 !us_put/fpga/vivado_ooc_opt.tcl
@@ -64,6 +65,8 @@ us_put/fpga/*
 !us_put/fpga/REPORT.md
 !us_put/fpga/reports/
 !us_put/fpga/reports/**
+us_put/fpga/reports/**/vivado*.log
+us_put/fpga/reports/**/vivado*.jou
 
 !us_put/model/
 us_put/model/*

@@ -24,7 +24,13 @@
 * `relu64x64_maxerr_rf32_opt/` — Vivado OOC с `vivado_ooc_opt.tcl` (**`200 МГц` closed**, `WNS = +0.066 нс`, `TNS = 0.000`, `200` DSP, `35` BRAM, `1.760 W`, `285 нс`);
 * `relu64x64_maxerr_rf64_clk4/` — `relu64x64.keras` (`per_layer_relu64x64_maxerr.yaml`, `RF = 4/64/64`, HLS `--clock-ns 4.0`, Vivado `vivado_ooc_fanout_opt.tcl` с `__none__`: `WNS = −0.049 нс`, `TNS = −0.129 нс`, `3/61 658` failing, `Fmax ≈ 198.1 МГц`, `cosim Pass`, `132` DSP, `20` BRAM, `1.219 W`, `445 нс`).
 
-## Состав файлов в папках Этапов 2 и 3
+### Этап 4: финальные дообученные модели `american_put_final` (`100 000` обучающих примеров)
+* `relu32x32_final_rf8/` — `relu32x32.keras` (`per_layer_relu32x32_maxerr.yaml`, `RF = 4/8/8`, **`200 МГц` closed**, `WNS = +0.112 нс`, `TNS = 0.000`, `cosim Pass`, `176` DSP, `7` BRAM, `1.103 W`, `170 нс`);
+* `relu64x64_final_rf32/` — базовая сборка `relu64x64.keras` (`per_layer_relu64x64_maxerr.yaml`, `RF = 4/32/32`, `cosim Pass`; HLS/`cosim` для `relu64x64_final_rf32_opt/`);
+* `relu64x64_final_rf32_opt/` — Vivado OOC с `vivado_ooc_opt.tcl` (**`200 МГц` closed**, `WNS = +0.019 нс`, `TNS = 0.000`, `200` DSP, `35.5` BRAM, `1.759 W`, `285 нс`);
+* `relu64x64_final_rf64_clk4/` — `relu64x64.keras` (`per_layer_relu64x64_maxerr.yaml`, `RF = 4/64/64`, HLS `--clock-ns 4.0`, Vivado `vivado_ooc_fanout_opt.tcl` с `max_fanout=16` и `*ir_reg_*_reg*`: **`200 МГц` closed**, `WNS = +0.009 нс`, `TNS = 0.000`, `cosim Pass`, `132` DSP, `20` BRAM, `1.263 W`, `445 нс`).
+
+## Состав файлов в папках Этапов 2–4
 
 * `myproject_csynth.rpt` и `csynth.rpt` — отчёты синтеза Vitis HLS 2025.2;
 * `myproject_cosim.rpt` — отчёт C/RTL co-simulation (`xsim`);
