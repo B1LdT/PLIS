@@ -56,6 +56,7 @@ us_put/fpga/*
 !us_put/fpga/quant_table.csv
 !us_put/fpga/quant_table_new.csv
 !us_put/fpga/quant_table_64x64.csv
+!us_put/fpga/quant_table_maxerr.csv
 !us_put/fpga/timing.xdc
 !us_put/fpga/vivado_ooc.tcl
 !us_put/fpga/vivado_ooc_opt.tcl
@@ -69,3 +70,5 @@ us_put/model/*
 !us_put/model/per_layer.yaml
 !us_put/model/per_layer_relu32x32_new.yaml
 !us_put/model/per_layer_relu64x64.yaml
+!us_put/model/per_layer_relu32x32_maxerr.yaml
+!us_put/model/per_layer_relu64x64_maxerr.yaml
