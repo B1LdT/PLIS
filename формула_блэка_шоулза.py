@@ -1,7 +1,7 @@
 import scipy
 import numpy as np
 import pandas as pd
-
+import os
 N = 50000
 sampler = scipy.stats.qmc.LatinHypercube(d=4, seed=42)
 sample_01 = sampler.random(n=N)
@@ -29,5 +29,5 @@ df = pd.DataFrame({
     "gamma": gamma,
     "vega": vega,
 })
-
-df.to_csv("bs_put_dataset.csv", index=False, float_format="%.6f")
+os.makedirs("reference", exist_ok=True)
+df.to_csv("reference/bs_put_dataset.csv", index=False, float_format="%.6f")

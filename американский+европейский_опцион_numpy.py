@@ -1,4 +1,4 @@
-import scipy 
+import scipy
 import numpy as np
 import pandas as pd
 from functools import lru_cache
@@ -34,7 +34,7 @@ def price_counter_optimized(S, T, r, sigma, step, option_type,calc_greeks=True):
     S_layer = S * (u ** j) * (d ** (step - j))
     P_layer = np.maximum(K - S_layer, 0.0)
     for i in range(step - 1, -1, -1):
-        P_hold = disc * (p * P_layer[1:] + (1.0 - p) * P_layer[:-1]) 
+        P_hold = disc * (p * P_layer[1:] + (1.0 - p) * P_layer[:-1])
         j = np.arange(i + 1)[:, None]
         S_layer = S * (u ** j) * (d ** (i - j))
         if option_type == "american":
@@ -80,7 +80,7 @@ def price_counter(S, T, r, sigma, step, option_type, calc_greeks=True):
         P_hold = disc * (p * P_u + (1.0 - p) * P_d)
         if option_type == "american":
             return np.maximum(K - S_copy, P_hold)
-        elif option_type == "european": 
+        elif option_type == "european":
             return P_hold
     P = recursion(0, 0)
     if not calc_greeks:
@@ -110,36 +110,30 @@ def bs_formula(s_over_k, T, r, sigma, save=False):
         df.to_csv("reference/bs_put_dataset.csv", index=False, float_format="%.6f")
     return put_price, delta, gamma, vega
 def convergence(S, T, r, sigma):
-    steps = [100, 250, 500, 1000]
-    P = {} 
-    gamma = {}
-    delta = {}
-    vega = {}
+    steps = [100, 250, 500, 1000, 1200]
+    metrics = ["put_price", "delta", "gamma", "vega"]
+    data = {m: {} for m in metrics}
     for step in steps:
-        results = price_counter(S, T, r, sigma, step, "american")
-        P[step], delta[step], gamma[step], vega[step] = results
-    print(f'Максимальная разность 100-250:{np.max(abs(P[100] - P[250]))}')
-    print(f'Максимальная разность 250-500:{max(abs(P[500] - P[250]))}')
-    print(f'Максимальная разность 500-1000:{max(abs(P[1000] - P[500]))}')
-    #берем 500 шагов и сохраним в таблицу сходимости
-    df = pd.DataFrame({
-        "100 vs 250 | put_price": P[100] - P[250],
-        "250 vs 500 | put_price": P[250] - P[500],
-        "500 vs 1000 | put_price": P[500] - P[1000], 
-        "100 vs 250 | gamma": gamma[100] - gamma[250],
-        "250 vs 500 | gamma": gamma[250] - gamma[500],
-        "500 vs 1000 | gamma": gamma[500] - gamma[1000],
-        "100 vs 250 | delta": delta[100] - delta[250],
-        "250 vs 500 | delta": delta[250] - delta[500],
-        "500 vs 1000 | delta": delta[500] - delta[1000], 
-        "100 vs 250 | vega": vega[100] - vega[250],
-        "250 vs 500 | vega": vega[250] - vega[500],
-        "500 vs 1000 | vega": vega[500] - vega[1000] 
-    })
+        results = price_counter_optimized(S, T, r, sigma, step, "american")
+        for m, val in zip(metrics, results):
+            data[m][step] = val
+
+    rows = []
+    for m in metrics:
+        for s1, s2 in zip(steps, steps[1:]):
+            col = f"{s1} vs {s2} | {m}"
+            diff = np.abs(data[m][s1] - data[m][s2])
+            rows.append({
+                "output" : col,
+                "mean" : np.mean(diff),
+                "max" : np.max(diff),
+                "99p" : np.percentile(diff, 99),
+                "95p" : np.percentile(diff, 95),
+            })
+    df = pd.DataFrame(rows)
     os.makedirs("reference", exist_ok=True)
     df.to_csv("reference/convergence_table.csv", index=False, float_format="%.6f")
-def dataset(S, T, r, sigma, option_type):
-    step = 500
+def dataset(S, T, r, sigma, option_type, step=1000, folder="data"):
     batch_size = 1000
     P_list, delta_list, gamma_list, vega_list = [], [], [], []
     for start in range(0, len(S), batch_size):
@@ -148,7 +142,7 @@ def dataset(S, T, r, sigma, option_type):
         T_b = T[start:end]
         r_b = r[start:end]
         sigma_b = sigma[start:end]
-        P_b, d_b, g_b, v_b = price_counter(S_b, T_b, r_b, sigma_b, step, option_type)
+        P_b, d_b, g_b, v_b = price_counter_optimized(S_b, T_b, r_b, sigma_b, step, option_type)
         P_list.append(P_b)
         delta_list.append(d_b)
         gamma_list.append(g_b)
@@ -164,15 +158,15 @@ def dataset(S, T, r, sigma, option_type):
         "r": r,
         "sigma": sigma,
         "put_price": P_full,
-        "delta": delta_full, 
+        "delta": delta_full,
         "gamma": gamma_full,
         "vega": vega_full,
     })
-    os.makedirs("data", exist_ok=True)
-    df.to_csv(f"data/{option_type}_put_dataset.csv", index=False, float_format="%.6f") 
+    os.makedirs(folder, exist_ok=True)
+    df.to_csv(f"{folder}/{option_type}_put_dataset.csv", index=False, float_format="%.6f")
 def european_put_convergence(S, T, r, sigma):
     step = 500
-    P_tree, delta_tree, gamma_tree, vega_tree = price_counter(S, T, r, sigma, step, "european")
+    P_tree, delta_tree, gamma_tree, vega_tree = price_counter_optimized(S, T, r, sigma, step, "european")
     P_formula, delta_formula, gamma_formula, vega_formula = bs_formula(S, T, r, sigma)
     df = pd.DataFrame({
         "put_price_abs": abs(P_tree - P_formula),
@@ -220,7 +214,7 @@ def price_early_execute(S, T, r, sigma, step):
                 s_star = (S_low + S_high) / 2
                 execution_time = T - step_size * i
                 execution_time_list.append(execution_time)
-                s_star_list.append(s_star) 
+                s_star_list.append(s_star)
     recursion.cache_clear()
     return np.array(s_star_list), np.array(execution_time_list)
 def plot_builder():
@@ -267,10 +261,12 @@ def s_star_counter(T_b, r_b, sigma_b, step_after_T, steps_before_T):
         recursion(steps_before_T, j_node)
     j_indices = np.arange(steps_before_T + 1)[:, None]
     executed_matrix = np.array([early_flags_at_T[j_node] for j_node in range(steps_before_T + 1)])
-    j_star = np.max(np.where(executed_matrix, j_indices, 0), axis=0)
-    S_low = 1.0 * (u ** j_star) * (d ** (steps_before_T - j_star))
-    S_high = 1.0 * (u ** (j_star + 1)) * (d ** (steps_before_T - (j_star + 1)))
-    s_star_batch = 0.5 * (S_low + S_high)
+    j_star = np.max(np.where(executed_matrix, j_indices, -1), axis=0)
+    has_boundary = j_star >= 0
+    j_safe = np.maximum(j_star, 0)
+    S_low = 1.0 * (u ** j_safe) * (d ** (steps_before_T - j_safe))
+    S_high = 1.0 * (u ** (j_safe + 1)) * (d ** (steps_before_T - (j_safe + 1)))
+    s_star_batch = np.where(has_boundary, 0.5 * (S_low + S_high), 0.0)
     recursion.cache_clear()
     return s_star_batch
 def boundary():
@@ -281,7 +277,7 @@ def boundary():
         df = pd.read_csv("data/american_put_dataset.csv")
     except FileNotFoundError:
         print("Файл 'data/american_put_dataset.csv' не найден. Пожалуйста, сгенерируйте датасет сначала.")
-        return 
+        return
     S, T, r, sigma = df["S"].values, df["T"].values, df["r"].values, df["sigma"].values
     for start in range(0, len(S), batch_size):
         end = start + batch_size
@@ -310,53 +306,58 @@ def timer_one_point(S, T, r, sigma, type_option):
             elapsed_time = end_time - start_time
             time_list.append(elapsed_time)
         avg_time = np.mean(time_list)
-        print(f"Average time for step {step}: {avg_time:.6f} seconds")  
+        print(f"Average time for step {step}: {avg_time:.6f} seconds")
 def convergence_between_numpy_and_quantlib():
     try:
-        df_np = pd.read_csv("reference/american_put_dataset.csv")
         df_ql = pd.read_csv("reference/american_put_dataset_quantlib.csv")
     except FileNotFoundError:
-        print("Файл 'reference/american_put_dataset.csv' или 'reference/american_put_dataset_quantlib.csv не найден. Пожалуйста, сгенерируйте датасет сначала.")
-        return 
+        print("Файл 'reference/american_put_dataset_quantlib.csv' не найден. Пожалуйста, сгенерируйте датасет сначала.")
+        return
+    S, T, r, sigma = df_ql["S"].values, df_ql["T"].values, df_ql["r"].values, df_ql["sigma"].values
+    T_aligned = np.maximum(1, np.round(T * 365)) / 365.0
+
+    price_np, delta_np, gamma_np, vega_np = price_counter_optimized(S, T_aligned, r, sigma, step=500, option_type="american", calc_greeks=True)
+    outputs_np = [price_np, delta_np, gamma_np, vega_np]
     outputs = ["put_price", "delta", "gamma", "vega"]
     rows = []
     big_df = pd.DataFrame({})
-    for col in outputs:
-        diff = np.abs(df_np[col].values - df_ql[col].values)
+    for i, col in enumerate (outputs):
+        diff = np.abs(outputs_np[i] - df_ql[col].values)
         big_df[f"{col}"] = diff
         rows.append({
             "output" : col,
             "mean" : np.mean(diff),
             "max" : np.max(diff)
-        })         
+        })
     transposed_rows = list(zip(*rows))
     small_df = pd.DataFrame(rows)
-    S, T, r, sigma = df_np["S"], df_np["T"], df_np["r"], df_np["sigma"]
     price_sus = big_df["put_price"][big_df["put_price"] > 0.001]
     delta_sus = big_df["delta"][big_df["delta"] > 0.01]
     gamma_sus = big_df["gamma"][big_df["gamma"] > 0.01]
     vega_sus = big_df["vega"][big_df["vega"] > 0.01]
     sus_df = pd.DataFrame({
-        "S" : S,
-        "T" : T, 
-        "r" : r, 
-        "sigma" : sigma,
+        "S" : df_ql["S"],
+        "T" : df_ql["T"],
+        "T_aligned" : T_aligned,
+        "r" : df_ql["r"],
+        "sigma" : df_ql["sigma"],
         "price_sus" : price_sus,
         "delta_sus" : delta_sus,
         "gamma_sus" : gamma_sus,
-        "vega_sus" : vega_sus
+        "vega_sus" : vega_sus,
     })
     cols_sus = ["price_sus", "delta_sus", "gamma_sus", "vega_sus"]
     sus_df = sus_df.dropna(subset=cols_sus, how="all")
-    sus_df.to_csv("reference/numpy_quantlib_convergence_suspicios.csv", index=False, float_format="%.6f")
-    big_df.to_csv("reference/numpy_quantlib_convergence.csv", index=False, float_format="%.6f")
-    small_df.to_csv("reference/numpy_quantlib_convergence_summary.csv", index=False, float_format="%.6f")
+    os.makedirs("convergence", exist_ok=True)
+    sus_df.to_csv("convergence/numpy_quantlib_convergence_suspicious.csv", index=False, float_format="%.6f")
+    big_df.to_csv("convergence/numpy_quantlib_convergence.csv", index=False, float_format="%.6f")
+    small_df.to_csv("convergence/numpy_quantlib_convergence_summary.csv", index=False, float_format="%.6f")
 def is_match():
     try:
         learn = pd.read_csv("reference/american_put_dataset.csv")
         test = pd.read_csv("data/american_put_dataset.csv")
     except FileNotFoundError:
-        print("Файл 'reference/american_put_dataset.csv' или 'data/american_put_dataset.csv не найден. Пожалуйста, сгенерируйте датасет сначала.")
+        print("Файл 'reference/american_put_dataset.csv' или 'data/american_put_dataset.csv' не найден. Пожалуйста, сгенерируйте датасет сначала.")
         return
     counter = 0
     flag = True
@@ -370,10 +371,10 @@ def is_match():
         print(f"датасеты имеют {counter} общих точек")
     else:
         print("датасеты различаются")
-        
+
 while True:
     input_choice = input("Что вы хотите сделать?\n1 - сгенерировать датасет\n"
-    "2 - проверить сходимость на 100, 250, 500, 1000 шагах\n" 
+    "2 - проверить сходимость на 100, 250, 500, 1000, 1200 шагах\n"
     "3 - проверить сходимость биноминального дерева к формуле Блэка-Шоулза\n" \
     "4 - построить границу досрочного исполнения\n" \
     "5 - посчитать время подсчета одной точки для 500, 32, 64 шагов\n"
@@ -386,16 +387,35 @@ while True:
             input_choice_2 = input("Какой датасет вы хотите сгенерировать?\n1 - датасет для американского опциона\n2 - датасет для европейского опциона\n").strip()
             match input_choice_2:
                 case "1":
+                    dataset_kind = input("Какой это датасет?\n1 - обучающий (data/)\n2 - тестовый (reference/)\n").strip()
+                    match dataset_kind:
+                        case "1":
+                            folder = "data"
+                        case "2":
+                            folder = "reference"
+                        case _:
+                            continue
+                    step = int(input("На сколько шагов построить дерево?\n").strip())
                     S, T, r, sigma = ask()
-                    dataset(S, T, r, sigma, "american")
+                    dataset(S, T, r, sigma, "american", step, folder)
                 case "2":
                     input_choice_3 = input("Через биноминальное дерево или формулу Блэка-Шоулза?\n1 - биномиальное дерево\n2 - формула Блэка-Шоулза\n").strip()
-                    S, T, r, sigma = ask()
                     match input_choice_3:
                         case "1":
-                            dataset(S, T, r, sigma, "european")
+                            dataset_kind = input("Какой это датасет?\n1 - обучающий (data/)\n2 - тестовый (reference/)\n").strip()
+                            match dataset_kind:
+                                case "1":
+                                    folder = "data"
+                                case "2":
+                                    folder = "reference"
+                                case _:
+                                    continue
+                            step = int(input("На сколько шагов построить дерево?\n").strip())
+                            S, T, r, sigma = ask()
+                            dataset(S, T, r, sigma, "european", step, folder)
                         case "2":
-                            bs_formula(S, T, r, sigma)
+                            S, T, r, sigma = ask()
+                            bs_formula(S, T, r, sigma, False)
         case "2":
             S, T, r, sigma = ask()
             convergence(S, T, r, sigma)
@@ -403,7 +423,7 @@ while True:
             S, T, r, sigma = ask()
             european_put_convergence(S, T, r, sigma)
         case "4":
-            boundary() 
+            boundary()
         case "5":
             S, T, r, sigma = ask()
             type_option = input("Какой тип опциона?\n1 - американский\n2 - европейский\n").strip()
