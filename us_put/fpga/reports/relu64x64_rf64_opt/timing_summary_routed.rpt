@@ -1,0 +1,1200 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Dec 20 02:33:57 2026
+| Host         : DESKTOP-CCU0VC0 running 64-bit major release  (build 9200)
+| Command      : report_timing_summary -max_paths 10 -routable_nets -file C:/PLIS/us_put/fpga/reports/relu64x64_rf64_opt/timing_summary_routed.rpt
+| Design       : myproject
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Physopt postRoute
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (76)
+6. checking no_output_delay (101)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (76)
+-------------------------------
+ There are 76 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (101)
+---------------------------------
+ There are 101 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+     -0.031       -0.069                      4                64661        0.058        0.000                      0                64661        1.520        0.000                       0                 28395  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock   Waveform(ns)         Period(ns)      Frequency(MHz)
+-----   ------------         ----------      --------------
+ap_clk  {0.000 2.500}        5.000           200.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+ap_clk             -0.031       -0.069                      4                64661        0.058        0.000                      0                64661        1.520        0.000                       0                 28395  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  ap_clk
+  To Clock:  ap_clk
+
+Setup :            4  Failing Endpoints,  Worst Slack       -0.031ns,  Total Violation       -0.069ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.058ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        1.520ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -0.031ns  (required time - arrival time)
+  Source:                 dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/do_init_reg_1093_reg[0]_rep__13/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[2]_rep__5/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        4.715ns  (logic 1.483ns (31.451%)  route 3.232ns (68.549%))
+  Logic Levels:           5  (LUT6=2 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.973     0.973    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X64Y24         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/do_init_reg_1093_reg[0]_rep__13/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X64Y24         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/do_init_reg_1093_reg[0]_rep__13/Q
+                         net (fo=96, routed)          1.558     2.987    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_448_0
+    SLICE_X53Y26         LUT6 (Prop_lut6_I5_O)        0.124     3.111 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_976/O
+                         net (fo=1, routed)           0.000     3.111    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_976_n_0
+    SLICE_X53Y26         MUXF7 (Prop_muxf7_I1_O)      0.245     3.356 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_443/O
+                         net (fo=1, routed)           0.000     3.356    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_443_n_0
+    SLICE_X53Y26         MUXF8 (Prop_muxf8_I0_O)      0.104     3.460 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_177/O
+                         net (fo=1, routed)           0.697     4.157    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_177_n_0
+    SLICE_X55Y29         LUT6 (Prop_lut6_I3_O)        0.316     4.473 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_49/O
+                         net (fo=1, routed)           0.000     4.473    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_49_n_0
+    SLICE_X55Y29         MUXF7 (Prop_muxf7_I0_O)      0.238     4.711 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_16/O
+                         net (fo=8, routed)           0.977     5.688    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/dout_tmp[2]
+    SLICE_X55Y29         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[2]_rep__5/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.924     5.924    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X55Y29         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[2]_rep__5/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+    SLICE_X55Y29         FDRE (Setup_fdre_C_D)       -0.232     5.657    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[2]_rep__5
+  -------------------------------------------------------------------
+                         required time                          5.657    
+                         arrival time                          -5.688    
+  -------------------------------------------------------------------
+                         slack                                 -0.031    
+
+Slack (VIOLATED) :        -0.018ns  (required time - arrival time)
+  Source:                 dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[8]_rep__0/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        4.717ns  (logic 1.483ns (31.437%)  route 3.234ns (68.563%))
+  Logic Levels:           5  (LUT6=2 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.973     0.973    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X59Y31         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y31         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/Q
+                         net (fo=280, routed)         1.311     2.740    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/ir_reg_1109_reg_n_0_[0]_repN_2_alias
+    SLICE_X65Y27         LUT6 (Prop_lut6_I2_O)        0.124     2.864 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_799/O
+                         net (fo=1, routed)           0.000     2.864    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_799_n_0
+    SLICE_X65Y27         MUXF7 (Prop_muxf7_I0_O)      0.238     3.102 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_355/O
+                         net (fo=1, routed)           0.000     3.102    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_355_n_0
+    SLICE_X65Y27         MUXF8 (Prop_muxf8_I0_O)      0.104     3.206 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_133/O
+                         net (fo=1, routed)           1.041     4.246    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_133_n_0
+    SLICE_X53Y33         LUT6 (Prop_lut6_I3_O)        0.316     4.562 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_38/O
+                         net (fo=1, routed)           0.000     4.562    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_38_n_0
+    SLICE_X53Y33         MUXF7 (Prop_muxf7_I1_O)      0.245     4.807 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_10/O
+                         net (fo=8, routed)           0.883     5.690    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/dout_tmp[8]
+    SLICE_X52Y38         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[8]_rep__0/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.924     5.924    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X52Y38         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[8]_rep__0/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+    SLICE_X52Y38         FDRE (Setup_fdre_C_D)       -0.217     5.672    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[8]_rep__0
+  -------------------------------------------------------------------
+                         required time                          5.672    
+                         arrival time                          -5.690    
+  -------------------------------------------------------------------
+                         slack                                 -0.018    
+
+Slack (VIOLATED) :        -0.016ns  (required time - arrival time)
+  Source:                 dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/data_5_val140_phi_reg_2085_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[5]_rep__2/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        4.714ns  (logic 1.550ns (32.881%)  route 3.164ns (67.118%))
+  Logic Levels:           5  (LUT6=2 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.973     0.973    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X56Y23         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/data_5_val140_phi_reg_2085_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y23         FDRE (Prop_fdre_C_Q)         0.419     1.392 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/data_5_val140_phi_reg_2085_reg[5]/Q
+                         net (fo=2, routed)           1.400     2.792    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_206_1[5]
+    SLICE_X53Y23         LUT6 (Prop_lut6_I1_O)        0.297     3.089 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_885/O
+                         net (fo=1, routed)           0.000     3.089    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_885_n_0
+    SLICE_X53Y23         MUXF7 (Prop_muxf7_I0_O)      0.212     3.301 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_398/O
+                         net (fo=1, routed)           0.000     3.301    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_398_n_0
+    SLICE_X53Y23         MUXF8 (Prop_muxf8_I1_O)      0.094     3.395 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_154/O
+                         net (fo=1, routed)           0.914     4.309    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_154_n_0
+    SLICE_X52Y30         LUT6 (Prop_lut6_I5_O)        0.316     4.625 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_43/O
+                         net (fo=1, routed)           0.000     4.625    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_43_n_0
+    SLICE_X52Y30         MUXF7 (Prop_muxf7_I0_O)      0.212     4.837 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_13/O
+                         net (fo=8, routed)           0.850     5.687    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/dout_tmp[5]
+    SLICE_X52Y30         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[5]_rep__2/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.924     5.924    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X52Y30         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[5]_rep__2/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+    SLICE_X52Y30         FDRE (Setup_fdre_C_D)       -0.218     5.671    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[5]_rep__2
+  -------------------------------------------------------------------
+                         required time                          5.671    
+                         arrival time                          -5.687    
+  -------------------------------------------------------------------
+                         slack                                 -0.016    
+
+Slack (VIOLATED) :        -0.004ns  (required time - arrival time)
+  Source:                 dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[8]_rep/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        4.705ns  (logic 1.483ns (31.516%)  route 3.222ns (68.484%))
+  Logic Levels:           5  (LUT6=2 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.973     0.973    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X59Y31         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y31         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/Q
+                         net (fo=280, routed)         1.311     2.740    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/ir_reg_1109_reg_n_0_[0]_repN_2_alias
+    SLICE_X65Y27         LUT6 (Prop_lut6_I2_O)        0.124     2.864 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_799/O
+                         net (fo=1, routed)           0.000     2.864    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_799_n_0
+    SLICE_X65Y27         MUXF7 (Prop_muxf7_I0_O)      0.238     3.102 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_355/O
+                         net (fo=1, routed)           0.000     3.102    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_355_n_0
+    SLICE_X65Y27         MUXF8 (Prop_muxf8_I0_O)      0.104     3.206 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_133/O
+                         net (fo=1, routed)           1.041     4.246    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_133_n_0
+    SLICE_X53Y33         LUT6 (Prop_lut6_I3_O)        0.316     4.562 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_38/O
+                         net (fo=1, routed)           0.000     4.562    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_38_n_0
+    SLICE_X53Y33         MUXF7 (Prop_muxf7_I1_O)      0.245     4.807 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_10/O
+                         net (fo=8, routed)           0.871     5.678    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/dout_tmp[8]
+    SLICE_X51Y38         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[8]_rep/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.924     5.924    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X51Y38         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[8]_rep/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+    SLICE_X51Y38         FDRE (Setup_fdre_C_D)       -0.214     5.675    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[8]_rep
+  -------------------------------------------------------------------
+                         required time                          5.675    
+                         arrival time                          -5.678    
+  -------------------------------------------------------------------
+                         slack                                 -0.004    
+
+Slack (MET) :             0.000ns  (required time - arrival time)
+  Source:                 dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__4/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        4.660ns  (logic 1.413ns (30.325%)  route 3.247ns (69.675%))
+  Logic Levels:           5  (LUT6=2 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.973     0.973    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X59Y31         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y31         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/Q
+                         net (fo=280, routed)         1.459     2.888    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/ir_reg_1109_reg_n_0_[0]_repN_2_alias
+    SLICE_X62Y37         LUT6 (Prop_lut6_I2_O)        0.124     3.012 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_505/O
+                         net (fo=1, routed)           0.000     3.012    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_505_n_0
+    SLICE_X62Y37         MUXF7 (Prop_muxf7_I0_O)      0.209     3.221 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_208/O
+                         net (fo=1, routed)           0.000     3.221    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_208_n_0
+    SLICE_X62Y37         MUXF8 (Prop_muxf8_I1_O)      0.088     3.309 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_59/O
+                         net (fo=1, routed)           1.108     4.418    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_59_n_0
+    SLICE_X53Y38         LUT6 (Prop_lut6_I0_O)        0.319     4.737 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_20/O
+                         net (fo=1, routed)           0.000     4.737    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_20_n_0
+    SLICE_X53Y38         MUXF7 (Prop_muxf7_I1_O)      0.217     4.954 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_1/O
+                         net (fo=8, routed)           0.679     5.633    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/dout_tmp[17]
+    SLICE_X48Y39         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__4/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.924     5.924    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X48Y39         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__4/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+    SLICE_X48Y39         FDRE (Setup_fdre_C_D)       -0.256     5.633    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__4
+  -------------------------------------------------------------------
+                         required time                          5.633    
+                         arrival time                          -5.633    
+  -------------------------------------------------------------------
+                         slack                                  0.000    
+
+Slack (MET) :             0.002ns  (required time - arrival time)
+  Source:                 dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/ir_reg_753_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/trunc_ln58_3_reg_3125_pp0_iter5_reg_reg[23]_srl2_psdsp_7/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        4.681ns  (logic 1.419ns (30.311%)  route 3.262ns (69.689%))
+  Logic Levels:           5  (LUT6=2 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.973     0.973    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/ap_clk
+    SLICE_X56Y65         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/ir_reg_753_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y65         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/ir_reg_753_reg[0]/Q
+                         net (fo=580, routed)         1.559     2.988    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/mul_18s_18s_36_2_1_U219/buff0_reg_0[0]
+    SLICE_X64Y59         LUT6 (Prop_lut6_I2_O)        0.124     3.112 r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/mul_18s_18s_36_2_1_U219/a_reg_3067[10]_i_43/O
+                         net (fo=1, routed)           0.000     3.112    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/mul_18s_18s_36_2_1_U219/a_reg_3067[10]_i_43_n_0
+    SLICE_X64Y59         MUXF7 (Prop_muxf7_I1_O)      0.217     3.329 r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/mul_18s_18s_36_2_1_U219/a_reg_3067_reg[10]_i_19/O
+                         net (fo=1, routed)           0.000     3.329    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/mul_18s_18s_36_2_1_U219/a_reg_3067_reg[10]_i_19_n_0
+    SLICE_X64Y59         MUXF8 (Prop_muxf8_I1_O)      0.094     3.423 r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/mul_18s_18s_36_2_1_U219/a_reg_3067_reg[10]_i_7/O
+                         net (fo=1, routed)           1.181     4.604    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/mul_18s_18s_36_2_1_U219/a_reg_3067_reg[10]_i_7_n_0
+    SLICE_X51Y69         LUT6 (Prop_lut6_I5_O)        0.316     4.920 r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/mul_18s_18s_36_2_1_U219/a_reg_3067[10]_i_2/O
+                         net (fo=1, routed)           0.000     4.920    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/mul_18s_18s_36_2_1_U219/a_reg_3067[10]_i_2_n_0
+    SLICE_X51Y69         MUXF7 (Prop_muxf7_I0_O)      0.212     5.132 r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/mul_18s_18s_36_2_1_U219/a_reg_3067_reg[10]_i_1/O
+                         net (fo=2, routed)           0.523     5.654    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/dout_tmp[10]
+    SLICE_X51Y69         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/trunc_ln58_3_reg_3125_pp0_iter5_reg_reg[23]_srl2_psdsp_7/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.924     5.924    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/ap_clk
+    SLICE_X51Y69         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/trunc_ln58_3_reg_3125_pp0_iter5_reg_reg[23]_srl2_psdsp_7/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+    SLICE_X51Y69         FDRE (Setup_fdre_C_D)       -0.233     5.656    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/trunc_ln58_3_reg_3125_pp0_iter5_reg_reg[23]_srl2_psdsp_7
+  -------------------------------------------------------------------
+                         required time                          5.656    
+                         arrival time                          -5.654    
+  -------------------------------------------------------------------
+                         slack                                  0.002    
+
+Slack (MET) :             0.005ns  (required time - arrival time)
+  Source:                 dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__3/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        4.691ns  (logic 1.413ns (30.119%)  route 3.278ns (69.881%))
+  Logic Levels:           5  (LUT6=2 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.973     0.973    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X59Y31         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y31         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/Q
+                         net (fo=280, routed)         1.459     2.888    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/ir_reg_1109_reg_n_0_[0]_repN_2_alias
+    SLICE_X62Y37         LUT6 (Prop_lut6_I2_O)        0.124     3.012 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_505/O
+                         net (fo=1, routed)           0.000     3.012    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_505_n_0
+    SLICE_X62Y37         MUXF7 (Prop_muxf7_I0_O)      0.209     3.221 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_208/O
+                         net (fo=1, routed)           0.000     3.221    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_208_n_0
+    SLICE_X62Y37         MUXF8 (Prop_muxf8_I1_O)      0.088     3.309 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_59/O
+                         net (fo=1, routed)           1.108     4.418    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_59_n_0
+    SLICE_X53Y38         LUT6 (Prop_lut6_I0_O)        0.319     4.737 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_20/O
+                         net (fo=1, routed)           0.000     4.737    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_20_n_0
+    SLICE_X53Y38         MUXF7 (Prop_muxf7_I1_O)      0.217     4.954 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_1/O
+                         net (fo=8, routed)           0.711     5.664    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/dout_tmp[17]
+    SLICE_X54Y43         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__3/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.924     5.924    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X54Y43         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__3/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+    SLICE_X54Y43         FDRE (Setup_fdre_C_D)       -0.220     5.669    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__3
+  -------------------------------------------------------------------
+                         required time                          5.669    
+                         arrival time                          -5.664    
+  -------------------------------------------------------------------
+                         slack                                  0.005    
+
+Slack (MET) :             0.009ns  (required time - arrival time)
+  Source:                 dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        4.665ns  (logic 1.413ns (30.287%)  route 3.252ns (69.713%))
+  Logic Levels:           5  (LUT6=2 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.973     0.973    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X59Y31         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y31         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/Q
+                         net (fo=280, routed)         1.459     2.888    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/ir_reg_1109_reg_n_0_[0]_repN_2_alias
+    SLICE_X62Y37         LUT6 (Prop_lut6_I2_O)        0.124     3.012 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_505/O
+                         net (fo=1, routed)           0.000     3.012    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_505_n_0
+    SLICE_X62Y37         MUXF7 (Prop_muxf7_I0_O)      0.209     3.221 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_208/O
+                         net (fo=1, routed)           0.000     3.221    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_208_n_0
+    SLICE_X62Y37         MUXF8 (Prop_muxf8_I1_O)      0.088     3.309 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_59/O
+                         net (fo=1, routed)           1.108     4.418    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_59_n_0
+    SLICE_X53Y38         LUT6 (Prop_lut6_I0_O)        0.319     4.737 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_20/O
+                         net (fo=1, routed)           0.000     4.737    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_20_n_0
+    SLICE_X53Y38         MUXF7 (Prop_muxf7_I1_O)      0.217     4.954 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_1/O
+                         net (fo=8, routed)           0.685     5.638    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/dout_tmp[17]
+    SLICE_X48Y39         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.924     5.924    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X48Y39         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+    SLICE_X48Y39         FDRE (Setup_fdre_C_D)       -0.242     5.647    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep
+  -------------------------------------------------------------------
+                         required time                          5.647    
+                         arrival time                          -5.638    
+  -------------------------------------------------------------------
+                         slack                                  0.009    
+
+Slack (MET) :             0.019ns  (required time - arrival time)
+  Source:                 dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__0/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        4.691ns  (logic 1.413ns (30.119%)  route 3.278ns (69.881%))
+  Logic Levels:           5  (LUT6=2 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.973     0.973    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X59Y31         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y31         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/Q
+                         net (fo=280, routed)         1.459     2.888    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/ir_reg_1109_reg_n_0_[0]_repN_2_alias
+    SLICE_X62Y37         LUT6 (Prop_lut6_I2_O)        0.124     3.012 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_505/O
+                         net (fo=1, routed)           0.000     3.012    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_505_n_0
+    SLICE_X62Y37         MUXF7 (Prop_muxf7_I0_O)      0.209     3.221 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_208/O
+                         net (fo=1, routed)           0.000     3.221    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_208_n_0
+    SLICE_X62Y37         MUXF8 (Prop_muxf8_I1_O)      0.088     3.309 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_59/O
+                         net (fo=1, routed)           1.108     4.418    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_59_n_0
+    SLICE_X53Y38         LUT6 (Prop_lut6_I0_O)        0.319     4.737 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_20/O
+                         net (fo=1, routed)           0.000     4.737    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_20_n_0
+    SLICE_X53Y38         MUXF7 (Prop_muxf7_I1_O)      0.217     4.954 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_1/O
+                         net (fo=8, routed)           0.711     5.664    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/dout_tmp[17]
+    SLICE_X54Y43         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__0/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.924     5.924    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X54Y43         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__0/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+    SLICE_X54Y43         FDRE (Setup_fdre_C_D)       -0.206     5.683    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__0
+  -------------------------------------------------------------------
+                         required time                          5.683    
+                         arrival time                          -5.664    
+  -------------------------------------------------------------------
+                         slack                                  0.019    
+
+Slack (MET) :             0.020ns  (required time - arrival time)
+  Source:                 dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__2/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (ap_clk rise@5.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        4.663ns  (logic 1.413ns (30.302%)  route 3.250ns (69.698%))
+  Logic Levels:           5  (LUT6=2 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 5.924 - 5.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.973     0.973    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X59Y31         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X59Y31         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ir_reg_1109_reg[0]_replica_2/Q
+                         net (fo=280, routed)         1.459     2.888    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/ir_reg_1109_reg_n_0_[0]_repN_2_alias
+    SLICE_X62Y37         LUT6 (Prop_lut6_I2_O)        0.124     3.012 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_505/O
+                         net (fo=1, routed)           0.000     3.012    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_505_n_0
+    SLICE_X62Y37         MUXF7 (Prop_muxf7_I0_O)      0.209     3.221 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_208/O
+                         net (fo=1, routed)           0.000     3.221    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_208_n_0
+    SLICE_X62Y37         MUXF8 (Prop_muxf8_I1_O)      0.088     3.309 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_59/O
+                         net (fo=1, routed)           1.108     4.418    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_59_n_0
+    SLICE_X53Y38         LUT6 (Prop_lut6_I0_O)        0.319     4.737 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_20/O
+                         net (fo=1, routed)           0.000     4.737    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_20_n_0
+    SLICE_X53Y38         MUXF7 (Prop_muxf7_I1_O)      0.217     4.954 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/mul_19s_18s_37_3_1_U143/buff0_reg_i_1/O
+                         net (fo=8, routed)           0.683     5.636    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/dout_tmp[17]
+    SLICE_X52Y38         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__2/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     5.000     5.000 r  
+                                                      0.000     5.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.924     5.924    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X52Y38         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__2/C
+                         clock pessimism              0.000     5.924    
+                         clock uncertainty           -0.035     5.889    
+    SLICE_X52Y38         FDRE (Setup_fdre_C_D)       -0.233     5.656    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/a_reg_7502_reg[17]_rep__2
+  -------------------------------------------------------------------
+                         required time                          5.656    
+                         arrival time                          -5.636    
+  -------------------------------------------------------------------
+                         slack                                  0.020    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.058ns  (arrival time - required time)
+  Source:                 dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/icmp_ln46_reg_3063_pp0_iter1_reg_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/icmp_ln46_reg_3063_pp0_iter5_reg_reg[0]_srl4/D
+                            (rising edge-triggered cell SRL16E clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (ap_clk rise@0.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        0.197ns  (logic 0.141ns (71.611%)  route 0.056ns (28.389%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.410     0.410    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/ap_clk
+    SLICE_X43Y83         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/icmp_ln46_reg_3063_pp0_iter1_reg_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X43Y83         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/icmp_ln46_reg_3063_pp0_iter1_reg_reg[0]/Q
+                         net (fo=1, routed)           0.056     0.607    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/icmp_ln46_reg_3063_pp0_iter1_reg[0]
+    SLICE_X42Y83         SRL16E                                       r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/icmp_ln46_reg_3063_pp0_iter5_reg_reg[0]_srl4/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.432     0.432    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/ap_clk
+    SLICE_X42Y83         SRL16E                                       r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/icmp_ln46_reg_3063_pp0_iter5_reg_reg[0]_srl4/CLK
+                         clock pessimism              0.000     0.432    
+    SLICE_X42Y83         SRL16E (Hold_srl16e_CLK_D)
+                                                      0.117     0.549    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/icmp_ln46_reg_3063_pp0_iter5_reg_reg[0]_srl4
+  -------------------------------------------------------------------
+                         required time                         -0.549    
+                         arrival time                           0.607    
+  -------------------------------------------------------------------
+                         slack                                  0.058    
+
+Slack (MET) :             0.096ns  (arrival time - required time)
+  Source:                 dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/regslice_both_layer6_out_U/data_p2_reg[99]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/regslice_both_layer6_out_U/data_p1_reg[99]/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (ap_clk rise@0.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        0.238ns  (logic 0.186ns (78.117%)  route 0.052ns (21.883%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.410     0.410    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/regslice_both_layer6_out_U/ap_clk
+    SLICE_X51Y85         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/regslice_both_layer6_out_U/data_p2_reg[99]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y85         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/regslice_both_layer6_out_U/data_p2_reg[99]/Q
+                         net (fo=1, routed)           0.052     0.603    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/regslice_both_layer6_out_U/data_p2[99]
+    SLICE_X50Y85         LUT4 (Prop_lut4_I3_O)        0.045     0.648 r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/regslice_both_layer6_out_U/data_p1[99]_i_1/O
+                         net (fo=1, routed)           0.000     0.648    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/regslice_both_layer6_out_U/data_p1[99]_i_1_n_0
+    SLICE_X50Y85         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/regslice_both_layer6_out_U/data_p1_reg[99]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.432     0.432    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/regslice_both_layer6_out_U/ap_clk
+    SLICE_X50Y85         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/regslice_both_layer6_out_U/data_p1_reg[99]/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X50Y85         FDRE (Hold_fdre_C_D)         0.121     0.553    dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/regslice_both_layer6_out_U/data_p1_reg[99]
+  -------------------------------------------------------------------
+                         required time                         -0.553    
+                         arrival time                           0.648    
+  -------------------------------------------------------------------
+                         slack                                  0.096    
+
+Slack (MET) :             0.096ns  (arrival time - required time)
+  Source:                 layer2_out_U/U_myproject_fifo_w1216_d1_S_ShiftReg/SRL_SIG_reg[0][966]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            relu_array_ap_fixed_64u_array_ap_fixed_18_3_5_3_0_64u_relu_config3_U0/trunc_ln44_111_reg_2774_reg[16]/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (ap_clk rise@0.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        0.193ns  (logic 0.141ns (73.018%)  route 0.052ns (26.982%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.410     0.410    layer2_out_U/U_myproject_fifo_w1216_d1_S_ShiftReg/ap_clk
+    SLICE_X55Y14         FDRE                                         r  layer2_out_U/U_myproject_fifo_w1216_d1_S_ShiftReg/SRL_SIG_reg[0][966]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X55Y14         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  layer2_out_U/U_myproject_fifo_w1216_d1_S_ShiftReg/SRL_SIG_reg[0][966]/Q
+                         net (fo=1, routed)           0.052     0.603    relu_array_ap_fixed_64u_array_ap_fixed_18_3_5_3_0_64u_relu_config3_U0/trunc_ln44_124_reg_2839_reg[18]_0[966]
+    SLICE_X54Y14         FDRE                                         r  relu_array_ap_fixed_64u_array_ap_fixed_18_3_5_3_0_64u_relu_config3_U0/trunc_ln44_111_reg_2774_reg[16]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.432     0.432    relu_array_ap_fixed_64u_array_ap_fixed_18_3_5_3_0_64u_relu_config3_U0/ap_clk
+    SLICE_X54Y14         FDRE                                         r  relu_array_ap_fixed_64u_array_ap_fixed_18_3_5_3_0_64u_relu_config3_U0/trunc_ln44_111_reg_2774_reg[16]/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X54Y14         FDRE (Hold_fdre_C_D)         0.076     0.508    relu_array_ap_fixed_64u_array_ap_fixed_18_3_5_3_0_64u_relu_config3_U0/trunc_ln44_111_reg_2774_reg[16]
+  -------------------------------------------------------------------
+                         required time                         -0.508    
+                         arrival time                           0.603    
+  -------------------------------------------------------------------
+                         slack                                  0.096    
+
+Slack (MET) :             0.096ns  (arrival time - required time)
+  Source:                 layer4_out_U/U_myproject_fifo_w1408_d1_S_ShiftReg/SRL_SIG_reg[0][151]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            relu_array_ap_fixed_64u_array_ap_fixed_18_4_5_3_0_64u_relu_config5_U0/trunc_ln44_6_reg_2690_reg[19]/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (ap_clk rise@0.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        0.193ns  (logic 0.141ns (73.018%)  route 0.052ns (26.982%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.410     0.410    layer4_out_U/U_myproject_fifo_w1408_d1_S_ShiftReg/ap_clk
+    SLICE_X67Y51         FDRE                                         r  layer4_out_U/U_myproject_fifo_w1408_d1_S_ShiftReg/SRL_SIG_reg[0][151]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X67Y51         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  layer4_out_U/U_myproject_fifo_w1408_d1_S_ShiftReg/SRL_SIG_reg[0][151]/Q
+                         net (fo=1, routed)           0.052     0.603    relu_array_ap_fixed_64u_array_ap_fixed_18_4_5_3_0_64u_relu_config5_U0/trunc_ln44_62_reg_2975_reg[21]_0[151]
+    SLICE_X66Y51         FDRE                                         r  relu_array_ap_fixed_64u_array_ap_fixed_18_4_5_3_0_64u_relu_config5_U0/trunc_ln44_6_reg_2690_reg[19]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.432     0.432    relu_array_ap_fixed_64u_array_ap_fixed_18_4_5_3_0_64u_relu_config5_U0/ap_clk
+    SLICE_X66Y51         FDRE                                         r  relu_array_ap_fixed_64u_array_ap_fixed_18_4_5_3_0_64u_relu_config5_U0/trunc_ln44_6_reg_2690_reg[19]/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X66Y51         FDRE (Hold_fdre_C_D)         0.076     0.508    relu_array_ap_fixed_64u_array_ap_fixed_18_4_5_3_0_64u_relu_config5_U0/trunc_ln44_6_reg_2690_reg[19]
+  -------------------------------------------------------------------
+                         required time                         -0.508    
+                         arrival time                           0.603    
+  -------------------------------------------------------------------
+                         slack                                  0.096    
+
+Slack (MET) :             0.098ns  (arrival time - required time)
+  Source:                 dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/regslice_both_input_layer_6_U/data_p1_reg[48]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/data_126_reg_423_reg[16]/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (ap_clk rise@0.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        0.195ns  (logic 0.141ns (72.269%)  route 0.054ns (27.731%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.410     0.410    dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/regslice_both_input_layer_6_U/ap_clk
+    SLICE_X13Y8          FDRE                                         r  dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/regslice_both_input_layer_6_U/data_p1_reg[48]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X13Y8          FDRE (Prop_fdre_C_Q)         0.141     0.551 r  dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/regslice_both_input_layer_6_U/data_p1_reg[48]/Q
+                         net (fo=1, routed)           0.054     0.605    dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/p_0_in[16]
+    SLICE_X12Y8          FDRE                                         r  dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/data_126_reg_423_reg[16]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.432     0.432    dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/ap_clk
+    SLICE_X12Y8          FDRE                                         r  dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/data_126_reg_423_reg[16]/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X12Y8          FDRE (Hold_fdre_C_D)         0.076     0.508    dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/data_126_reg_423_reg[16]
+  -------------------------------------------------------------------
+                         required time                         -0.508    
+                         arrival time                           0.605    
+  -------------------------------------------------------------------
+                         slack                                  0.098    
+
+Slack (MET) :             0.098ns  (arrival time - required time)
+  Source:                 dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/regslice_both_input_layer_6_U/data_p1_reg[37]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/data_126_reg_423_reg[5]/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (ap_clk rise@0.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        0.195ns  (logic 0.141ns (72.269%)  route 0.054ns (27.731%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.410     0.410    dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/regslice_both_input_layer_6_U/ap_clk
+    SLICE_X13Y1          FDRE                                         r  dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/regslice_both_input_layer_6_U/data_p1_reg[37]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X13Y1          FDRE (Prop_fdre_C_Q)         0.141     0.551 r  dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/regslice_both_input_layer_6_U/data_p1_reg[37]/Q
+                         net (fo=1, routed)           0.054     0.605    dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/p_0_in[5]
+    SLICE_X12Y1          FDRE                                         r  dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/data_126_reg_423_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.432     0.432    dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/ap_clk
+    SLICE_X12Y1          FDRE                                         r  dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/data_126_reg_423_reg[5]/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X12Y1          FDRE (Hold_fdre_C_D)         0.076     0.508    dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/data_126_reg_423_reg[5]
+  -------------------------------------------------------------------
+                         required time                         -0.508    
+                         arrival time                           0.605    
+  -------------------------------------------------------------------
+                         slack                                  0.098    
+
+Slack (MET) :             0.098ns  (arrival time - required time)
+  Source:                 dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/regslice_both_input_layer_6_U/data_p1_reg[70]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/data_1_reg_428_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (ap_clk rise@0.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        0.195ns  (logic 0.141ns (72.269%)  route 0.054ns (27.731%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.410     0.410    dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/regslice_both_input_layer_6_U/ap_clk
+    SLICE_X17Y3          FDRE                                         r  dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/regslice_both_input_layer_6_U/data_p1_reg[70]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X17Y3          FDRE (Prop_fdre_C_Q)         0.141     0.551 r  dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/regslice_both_input_layer_6_U/data_p1_reg[70]/Q
+                         net (fo=1, routed)           0.054     0.605    dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/regslice_both_input_layer_6_U_n_32
+    SLICE_X16Y3          FDRE                                         r  dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/data_1_reg_428_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.432     0.432    dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/ap_clk
+    SLICE_X16Y3          FDRE                                         r  dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/data_1_reg_428_reg[6]/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X16Y3          FDRE (Hold_fdre_C_D)         0.076     0.508    dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/data_1_reg_428_reg[6]
+  -------------------------------------------------------------------
+                         required time                         -0.508    
+                         arrival time                           0.605    
+  -------------------------------------------------------------------
+                         slack                                  0.098    
+
+Slack (MET) :             0.098ns  (arrival time - required time)
+  Source:                 dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_return_37_preg_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/res_37_reg_1825_reg[20]/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (ap_clk rise@0.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        0.240ns  (logic 0.186ns (77.466%)  route 0.054ns (22.534%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.410     0.410    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X23Y49         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_return_37_preg_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X23Y49         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_return_37_preg_reg[20]/Q
+                         net (fo=1, routed)           0.054     0.605    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_return_37_preg[20]
+    SLICE_X22Y49         LUT4 (Prop_lut4_I3_O)        0.045     0.650 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/res_37_reg_1825[20]_i_1/O
+                         net (fo=1, routed)           0.000     0.650    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291_ap_return_37[20]
+    SLICE_X22Y49         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/res_37_reg_1825_reg[20]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.432     0.432    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/ap_clk
+    SLICE_X22Y49         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/res_37_reg_1825_reg[20]/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X22Y49         FDRE (Hold_fdre_C_D)         0.121     0.553    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/res_37_reg_1825_reg[20]
+  -------------------------------------------------------------------
+                         required time                         -0.553    
+                         arrival time                           0.650    
+  -------------------------------------------------------------------
+                         slack                                  0.098    
+
+Slack (MET) :             0.098ns  (arrival time - required time)
+  Source:                 dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/res_25_reg_1765_reg[19]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            layer4_out_U/U_myproject_fifo_w1408_d1_S_ShiftReg/SRL_SIG_reg[0][569]/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (ap_clk rise@0.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        0.195ns  (logic 0.141ns (72.269%)  route 0.054ns (27.731%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.410     0.410    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/ap_clk
+    SLICE_X99Y56         FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/res_25_reg_1765_reg[19]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X99Y56         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/res_25_reg_1765_reg[19]/Q
+                         net (fo=1, routed)           0.054     0.605    layer4_out_U/U_myproject_fifo_w1408_d1_S_ShiftReg/D[569]
+    SLICE_X98Y56         FDRE                                         r  layer4_out_U/U_myproject_fifo_w1408_d1_S_ShiftReg/SRL_SIG_reg[0][569]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.432     0.432    layer4_out_U/U_myproject_fifo_w1408_d1_S_ShiftReg/ap_clk
+    SLICE_X98Y56         FDRE                                         r  layer4_out_U/U_myproject_fifo_w1408_d1_S_ShiftReg/SRL_SIG_reg[0][569]/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X98Y56         FDRE (Hold_fdre_C_D)         0.076     0.508    layer4_out_U/U_myproject_fifo_w1408_d1_S_ShiftReg/SRL_SIG_reg[0][569]
+  -------------------------------------------------------------------
+                         required time                         -0.508    
+                         arrival time                           0.605    
+  -------------------------------------------------------------------
+                         slack                                  0.098    
+
+Slack (MET) :             0.101ns  (arrival time - required time)
+  Source:                 dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_return_27_preg_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/res_27_reg_1775_reg[12]/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             ap_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (ap_clk rise@0.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        0.242ns  (logic 0.186ns (76.826%)  route 0.056ns (23.173%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.410     0.410    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_clk
+    SLICE_X103Y55        FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_return_27_preg_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X103Y55        FDRE (Prop_fdre_C_Q)         0.141     0.551 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_return_27_preg_reg[12]/Q
+                         net (fo=1, routed)           0.056     0.607    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/ap_return_27_preg[12]
+    SLICE_X102Y55        LUT4 (Prop_lut4_I3_O)        0.045     0.652 r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/res_27_reg_1775[12]_i_1/O
+                         net (fo=1, routed)           0.000     0.652    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291_ap_return_27[12]
+    SLICE_X102Y55        FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/res_27_reg_1775_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=28394, unset)        0.432     0.432    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/ap_clk
+    SLICE_X102Y55        FDRE                                         r  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/res_27_reg_1775_reg[12]/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X102Y55        FDRE (Hold_fdre_C_D)         0.120     0.552    dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/res_27_reg_1775_reg[12]
+  -------------------------------------------------------------------
+                         required time                         -0.552    
+                         arrival time                           0.652    
+  -------------------------------------------------------------------
+                         slack                                  0.101    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         ap_clk
+Waveform(ns):       { 0.000 2.500 }
+Period(ns):         5.000
+Sources:            { ap_clk }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location      Pin
+Min Period        n/a     RAMB18E1/CLKARDCLK  n/a            2.576         5.000       2.424      RAMB18_X1Y0   dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_19_4_5_3_0_config2_s_fu_51/w2_U/q0_reg/CLKARDCLK
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.576         5.000       2.424      RAMB36_X4Y8   dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/w4_U/q0_reg_0/CLKARDCLK
+Min Period        n/a     RAMB36E1/CLKBWRCLK  n/a            2.576         5.000       2.424      RAMB36_X4Y8   dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/w4_U/q0_reg_0/CLKBWRCLK
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.576         5.000       2.424      RAMB36_X5Y8   dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/w4_U/q0_reg_1/CLKARDCLK
+Min Period        n/a     RAMB36E1/CLKBWRCLK  n/a            2.576         5.000       2.424      RAMB36_X5Y8   dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/w4_U/q0_reg_1/CLKBWRCLK
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.576         5.000       2.424      RAMB36_X1Y8   dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/w4_U/q0_reg_10/CLKARDCLK
+Min Period        n/a     RAMB36E1/CLKBWRCLK  n/a            2.576         5.000       2.424      RAMB36_X1Y8   dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/w4_U/q0_reg_10/CLKBWRCLK
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.576         5.000       2.424      RAMB36_X2Y9   dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/w4_U/q0_reg_11/CLKARDCLK
+Min Period        n/a     RAMB36E1/CLKBWRCLK  n/a            2.576         5.000       2.424      RAMB36_X2Y9   dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/w4_U/q0_reg_11/CLKBWRCLK
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.576         5.000       2.424      RAMB36_X2Y10  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/w4_U/q0_reg_12/CLKARDCLK
+Low Pulse Width   Slow    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X58Y2   dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_19_4_5_3_0_config2_s_fu_51/icmp_ln46_reg_5041_pp0_iter5_reg_reg[0]_srl4/CLK
+Low Pulse Width   Fast    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X58Y2   dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_19_4_5_3_0_config2_s_fu_51/icmp_ln46_reg_5041_pp0_iter5_reg_reg[0]_srl4/CLK
+Low Pulse Width   Slow    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X86Y35  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/icmp_ln46_reg_7498_pp0_iter4_reg_reg[0]_srl3/CLK
+Low Pulse Width   Fast    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X86Y35  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/icmp_ln46_reg_7498_pp0_iter4_reg_reg[0]_srl3/CLK
+Low Pulse Width   Slow    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X42Y83  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/icmp_ln46_reg_3063_pp0_iter5_reg_reg[0]_srl4/CLK
+Low Pulse Width   Fast    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X42Y83  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/icmp_ln46_reg_3063_pp0_iter5_reg_reg[0]_srl4/CLK
+Low Pulse Width   Slow    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X38Y80  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/trunc_ln58_3_reg_3125_pp0_iter5_reg_reg[0]_srl2/CLK
+Low Pulse Width   Fast    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X38Y80  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/trunc_ln58_3_reg_3125_pp0_iter5_reg_reg[0]_srl2/CLK
+Low Pulse Width   Slow    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X46Y76  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/trunc_ln58_3_reg_3125_pp0_iter5_reg_reg[10]_srl2/CLK
+Low Pulse Width   Fast    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X46Y76  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/trunc_ln58_3_reg_3125_pp0_iter5_reg_reg[10]_srl2/CLK
+High Pulse Width  Slow    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X58Y2   dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_19_4_5_3_0_config2_s_fu_51/icmp_ln46_reg_5041_pp0_iter5_reg_reg[0]_srl4/CLK
+High Pulse Width  Fast    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X58Y2   dense_array_ap_fixed_4u_array_ap_fixed_19_4_5_3_0_64u_config2_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_19_4_5_3_0_config2_s_fu_51/icmp_ln46_reg_5041_pp0_iter5_reg_reg[0]_srl4/CLK
+High Pulse Width  Slow    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X86Y35  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/icmp_ln46_reg_7498_pp0_iter4_reg_reg[0]_srl3/CLK
+High Pulse Width  Fast    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X86Y35  dense_array_ap_fixed_64u_array_ap_fixed_22_7_5_3_0_64u_config4_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_22_7_5_3_0_config4_s_fu_291/icmp_ln46_reg_7498_pp0_iter4_reg_reg[0]_srl3/CLK
+High Pulse Width  Slow    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X42Y83  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/icmp_ln46_reg_3063_pp0_iter5_reg_reg[0]_srl4/CLK
+High Pulse Width  Fast    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X42Y83  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/icmp_ln46_reg_3063_pp0_iter5_reg_reg[0]_srl4/CLK
+High Pulse Width  Slow    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X38Y80  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/trunc_ln58_3_reg_3125_pp0_iter5_reg_reg[0]_srl2/CLK
+High Pulse Width  Fast    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X38Y80  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/trunc_ln58_3_reg_3125_pp0_iter5_reg_reg[0]_srl2/CLK
+High Pulse Width  Slow    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X46Y76  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/trunc_ln58_3_reg_3125_pp0_iter5_reg_reg[10]_srl2/CLK
+High Pulse Width  Fast    SRL16E/CLK          n/a            0.980         2.500       1.520      SLICE_X46Y76  dense_array_ap_fixed_64u_array_ap_fixed_24_5_5_3_0_4u_config6_U0/grp_dense_resource_rf_leq_nin_ap_fixed_ap_fixed_24_5_5_3_0_config6_s_fu_299/trunc_ln58_3_reg_3125_pp0_iter5_reg_reg[10]_srl2/CLK
+
+
+

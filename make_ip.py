@@ -23,6 +23,7 @@
 """
 import argparse
 import os
+import re
 import sys
 import json
 import shutil
@@ -31,7 +32,9 @@ import subprocess
 import numpy as np
 import pandas as pd
 
-INPUT_COLS = ["s_over_k", "T", "r", "sigma"]
+DEFAULT_INPUT_COLS_US = ["S", "T", "sigma", "r"]
+DEFAULT_INPUT_COLS_EU = ["s_over_k", "T", "r", "sigma"]
+INPUT_COLS = DEFAULT_INPUT_COLS_US
 OUTPUT_COLS = ["price", "delta", "gamma", "vega"]
 
 # Рабочие пороги ошибки из плана (в физических единицах, K = 1)
@@ -189,6 +192,7 @@ def patch_vitis_backend():
             build_command = f'"{vitis_cmd}" -f build_prj.tcl'
 
         output_dir = model.config.get_output_dir()
+        _patch_build_prj_validation(output_dir)
         stdout_log = os.path.join(output_dir, 'build_stdout.log')
         stderr_log = os.path.join(output_dir, 'build_stderr.log')
 
@@ -211,6 +215,42 @@ def patch_vitis_backend():
         return parse_vivado_report(output_dir)
 
     VitisBackend.build = windows_build
+
+
+def _patch_build_prj_validation(output_dir):
+    """
+    Добавляет в build_prj.tcl fallback-пути для csim_results.log и rtl_cosim_results.log:
+    Vitis HLS 2025.2 пишет их в solution1/csim/build/tb_data/ и solution1/sim/wrapc_pc/tb_data/,
+    из-за чего стандартный hls4ml compare_files в ./tb_data/ ложно завершается с ошибкой.
+    """
+    build_prj_path = os.path.join(output_dir, "build_prj.tcl")
+    if not os.path.isfile(build_prj_path):
+        return
+    marker = "# [make_ip] Vitis HLS tb_data fallback"
+    with open(build_prj_path, "r", encoding="utf-8") as f:
+        text = f.read()
+    if marker in text:
+        return
+    needle = "    if {[compare_files $CSIM_RESULTS $RTL_COSIM_RESULTS]} {"
+    if needle not in text:
+        return
+    fallback_tcl = (
+        f"    {marker}\n"
+        '    if {! [file exists $CSIM_RESULTS] && [file exists "${project_name}_prj/solution1/csim/build/tb_data/csim_results.log"]} {\n'
+        '        set CSIM_RESULTS "${project_name}_prj/solution1/csim/build/tb_data/csim_results.log"\n'
+        "    }\n"
+        "    if {! [file exists $RTL_COSIM_RESULTS]} {\n"
+        '        if {[file exists "${project_name}_prj/solution1/sim/wrapc_pc/tb_data/rtl_cosim_results.log"]} {\n'
+        '            set RTL_COSIM_RESULTS "${project_name}_prj/solution1/sim/wrapc_pc/tb_data/rtl_cosim_results.log"\n'
+        '        } elseif {[file exists "${project_name}_prj/solution1/sim/wrapc/tb_data/rtl_cosim_results.log"]} {\n'
+        '            set RTL_COSIM_RESULTS "${project_name}_prj/solution1/sim/wrapc/tb_data/rtl_cosim_results.log"\n'
+        "        }\n"
+        "    }\n"
+        + needle
+    )
+    text = text.replace(needle, fallback_tcl, 1)
+    with open(build_prj_path, "w", encoding="utf-8") as f:
+        f.write(text)
 
 
 def patch_profiling():
@@ -419,21 +459,77 @@ def make_debug_points(model, n=1000, seed=0):
     return X, y
 
 
-def load_points(path, model):
+def resolve_input_cols(columns, requested_cols=None):
+    """Определяет список и порядок входных столбцов для CSV."""
+    cols_set = set(columns)
+    if requested_cols:
+        cols = [c.strip() for c in requested_cols.split(",") if c.strip()]
+        missing = [c for c in cols if c not in cols_set]
+        if missing:
+            sys.exit(
+                f"В CSV не найдены столбцы {missing} из --input-cols. "
+                f"Доступные столбцы: {list(columns)}"
+            )
+        return cols
+
+    for preset in (DEFAULT_INPUT_COLS_US, DEFAULT_INPUT_COLS_EU):
+        if all(c in cols_set for c in preset):
+            return list(preset)
+
+    sys.exit(
+        f"Не удалось автоматически определить входные столбцы в CSV (доступны: {list(columns)}). "
+        f"Передайте их явно через --input-cols, например: --input-cols S,T,sigma,r"
+    )
+
+
+def load_scaler(path):
+    """Загружает JSON-параметры стандартизации (формат norm.py)."""
+    with open(path, encoding="utf-8") as f:
+        scaler = json.load(f)
+    return {
+        "input_names": scaler.get("input_names"),
+        "x_mean": np.asarray(scaler["x_mean"], dtype="float64") if "x_mean" in scaler else None,
+        "x_scale": np.asarray(scaler["x_scale"], dtype="float64") if "x_scale" in scaler else None,
+        "y_scale": np.asarray(scaler["y_scale"], dtype="float64") if "y_scale" in scaler else None,
+        "y_mean": np.asarray(scaler["y_mean"], dtype="float64") if "y_mean" in scaler else None,
+    }
+
+
+def load_points(path, model, input_cols=None, scaler=None):
     """
     Читает CSV с тестовыми точками.
-    Входы берутся из столбцов INPUT_COLS. Эталон - ответы float-модели:
-    если в CSV есть столбцы OUTPUT_COLS, используем их, иначе считаем model.predict.
-    ВАЖНО: числа в CSV должны быть в том виде, в котором их принимает модель
-    (то есть уже нормированные, если нормировка снаружи сети).
+    Входы берутся из input_cols (или из scaler['input_names'], или автоопределяются для US/EU).
+    Возвращает кортеж (df, cols, X_raw, X_model, y_float_model, y_true, near_boundary).
     """
     df = pd.read_csv(path)
-    X = df[INPUT_COLS].to_numpy(dtype="float32")
-    if all(c in df.columns for c in OUTPUT_COLS):
-        y = df[OUTPUT_COLS].to_numpy(dtype="float32")
+    requested = input_cols
+    if requested is None and scaler and scaler.get("input_names"):
+        requested = ",".join(scaler["input_names"])
+    cols = (
+        resolve_input_cols(df.columns, requested)
+        if (requested is None or isinstance(requested, str))
+        else list(requested)
+    )
+    X_raw = df[cols].to_numpy(dtype="float32")
+    if scaler and scaler.get("x_mean") is not None and scaler.get("x_scale") is not None:
+        X_model = ((X_raw.astype("float64") - scaler["x_mean"]) / scaler["x_scale"]).astype("float32")
     else:
-        y = model.predict(X, verbose=0)
-    return X, y
+        X_model = X_raw
+
+    y_float_model = model.predict(X_model, verbose=0)
+
+    price_col = "put_price" if "put_price" in df.columns else ("price" if "price" in df.columns else None)
+    target_cols = [price_col, "delta", "gamma", "vega"] if price_col else []
+    if target_cols and all(c in df.columns for c in target_cols):
+        y_true = df[target_cols].to_numpy(dtype="float64")
+    else:
+        y_true = None
+
+    near_boundary = None
+    if "near_boundary" in df.columns:
+        near_boundary = (df["near_boundary"].to_numpy() != 0)
+
+    return df, cols, X_raw, X_model, y_float_model, y_true, near_boundary
 
 
 # ----------------------------------------------------------------------------
@@ -562,19 +658,25 @@ def make_config(model, width, integer, accum_extra, reuse, strategy, clock_ns,
 
         for name, lcfg in config["LayerName"].items():
             prec = lcfg.setdefault("Precision", {})
-        for name, lcfg in config["LayerName"].items():
-            prec = lcfg.setdefault("Precision", {})
+            layer_rf = reuse
+            layer_strategy = strategy
             if name in layer_precs:
                 entry = layer_precs[name]
                 if isinstance(entry, dict):
                     if "table_size" in entry:
                         lcfg["table_size"] = entry["table_size"]
+                    if "ReuseFactor" in entry:
+                        layer_rf = entry["ReuseFactor"]
+                    if "Strategy" in entry:
+                        layer_strategy = entry["Strategy"]
                     src = entry.get("Precision", entry)
                     for key, val in src.items():
-                        if key != "table_size":
+                        if key not in ("table_size", "ReuseFactor", "Strategy", "Precision"):
                             prec[key] = val
-                print(f"  [per-layer] {name}: {prec}")
-            lcfg["ReuseFactor"] = reuse
+                print(f"  [per-layer] {name}: {prec}, RF={layer_rf}")
+            lcfg["ReuseFactor"] = layer_rf
+            if layer_strategy != strategy:
+                lcfg["Strategy"] = layer_strategy
         return config
 
     # --- Единая разрядность ---
@@ -611,11 +713,135 @@ def convert(model, config, out_dir, part, clock_ns, tb_in=None, tb_out=None):
     )
 
 
+def parse_fixed_range(type_str):
+    """Возвращает (low, high) для строки ap_fixed<W,I> / fixed<W,I> / ap_ufixed<W,I>."""
+    if not isinstance(type_str, str):
+        return None
+    m = re.match(r"^\s*(ap_u?fixed|u?fixed)<\s*(\d+)\s*,\s*(-?\d+)", type_str)
+    if not m:
+        return None
+    kind, width, integer = m.group(1), int(m.group(2)), int(m.group(3))
+    step = 2.0 ** (-(width - integer))
+    if "u" in kind:
+        return 0.0, (2.0 ** integer) - step
+    half = 2.0 ** (integer - 1)
+    return -half, half - step
+
+
+def _format_range_check(label, arr, type_str):
+    """Проверяет массив arr на попадание в диапазон type_str. Возвращает (строка, ok)."""
+    vmin = float(np.min(arr))
+    vmax = float(np.max(arr))
+    bounds = parse_fixed_range(type_str)
+    if bounds is None:
+        return f"  {label:<24} | [{vmin:10.5f}, {vmax:10.5f}] | {type_str or 'n/a':<16} | SKIP", True
+    low, high = bounds
+    overflow = (vmin < low) or (vmax > high)
+    if overflow:
+        status = "OVERFLOW!"
+    else:
+        lim = max(abs(low), abs(high), 1e-12)
+        ratio = max(abs(vmin) / abs(low) if low < 0 else 0.0, abs(vmax) / abs(high) if high > 0 else 0.0, max(abs(vmin), abs(vmax)) / lim)
+        status = f"NEAR ({ratio * 100:.0f}%)" if ratio >= 0.85 else f"OK ({ratio * 100:.0f}%)"
+    line = (
+        f"  {label:<24} | [{vmin:10.5f}, {vmax:10.5f}] | "
+        f"{type_str:<16} [{low:8.3f}, {high:8.3f}] | {status}"
+    )
+    return line, not overflow
+
+
+def check_overflows(model, X_model, config):
+    """
+    Проверяет веса, смещения, промежуточные суммы аккумулятора и выходы слоёв
+    на всех точках X_model против диапазонов ap_fixed<W,I> в конфиге hls4ml.
+    """
+    print("\n>>> Проверка диапазонов и отсутствия переполнений (на всех точках):")
+    layer_cfgs = config.get("LayerName", {})
+    all_ok = True
+    lines = []
+
+    # Входной слой
+    input_name = None
+    for layer in model.layers:
+        if layer.__class__.__name__ == "InputLayer" and layer.name in layer_cfgs:
+            input_name = layer.name
+            break
+    if input_name is None:
+        for cname in layer_cfgs:
+            if "input" in cname.lower():
+                input_name = cname
+                break
+    if input_name and input_name in layer_cfgs:
+        prec = layer_cfgs[input_name].get("Precision", {}).get("result")
+        line, ok = _format_range_check(f"{input_name}.result", X_model, prec)
+        lines.append(line)
+        all_ok = all_ok and ok
+
+    curr = X_model.astype("float64")
+    for layer in model.layers:
+        if layer.__class__.__name__ == "InputLayer":
+            continue
+        lcfg = layer_cfgs.get(layer.name, {})
+        prec = lcfg.get("Precision", {})
+        weights = layer.get_weights()
+        if weights:
+            w = weights[0].astype("float64")
+            b = weights[1].astype("float64") if len(weights) > 1 else np.zeros(w.shape[-1], dtype="float64")
+            line, ok = _format_range_check(f"{layer.name}.weight", w, prec.get("weight"))
+            lines.append(line)
+            all_ok = all_ok and ok
+            if len(weights) > 1:
+                line, ok = _format_range_check(f"{layer.name}.bias", b, prec.get("bias"))
+                lines.append(line)
+                all_ok = all_ok and ok
+
+            # Частичные суммы аккумулятора в порядке MAC-цикла: b + sum_{i=0..k} x_i * w_ij
+            if curr.ndim == 2 and w.ndim == 2 and "accum" in prec:
+                prods = curr[:, :, None] * w[None, :, :]
+                partial_sums = np.cumsum(prods, axis=1) + b[None, None, :]
+                line, ok = _format_range_check(f"{layer.name}.accum(partial)", partial_sums, prec.get("accum"))
+                lines.append(line)
+                all_ok = all_ok and ok
+
+            # Линейный выход до встроенной активации (например, dense_4 перед ReLU)
+            act_fn = getattr(layer, "activation", None)
+            act_name = getattr(act_fn, "__name__", "linear")
+            if curr.ndim == 2 and w.ndim == 2:
+                linear_out = curr @ w + b
+                line, ok = _format_range_check(f"{layer.name}.result", linear_out, prec.get("result"))
+                lines.append(line)
+                all_ok = all_ok and ok
+
+            next_val = layer(curr.astype("float32"))
+            curr = next_val.numpy().astype("float64") if hasattr(next_val, "numpy") else np.asarray(next_val, dtype="float64")
+
+            if act_name and act_name != "linear":
+                act_layer_name = f"{layer.name}_{act_name}"
+                if act_layer_name in layer_cfgs:
+                    act_prec = layer_cfgs[act_layer_name].get("Precision", {}).get("result")
+                    line, ok = _format_range_check(f"{act_layer_name}.result", curr, act_prec)
+                    lines.append(line)
+                    all_ok = all_ok and ok
+        else:
+            next_val = layer(curr.astype("float32"))
+            curr = next_val.numpy().astype("float64") if hasattr(next_val, "numpy") else np.asarray(next_val, dtype="float64")
+            if layer.name in layer_cfgs:
+                line, ok = _format_range_check(f"{layer.name}.result", curr, prec.get("result"))
+                lines.append(line)
+                all_ok = all_ok and ok
+
+    for ln in lines:
+        print(ln)
+    print(f"  Итог проверки переполнений: {'OK (переполнений нет)' if all_ok else 'ВНИМАНИЕ: обнаружено переполнение!'}")
+    return all_ok
+
+
 def parse_report(report):
-    """Достаёт ресурсы и задержку из отчёта HLS."""
+    """Достаёт ресурсы, задержку и статус cosim из отчёта HLS."""
     if not isinstance(report, dict):
         return {}
     cs = report.get("CSynthesisReport", report)
+    cosim = report.get("CosimReport") or {}
 
     def pct(used, avail):
         try:
@@ -623,7 +849,7 @@ def parse_report(report):
         except (TypeError, ValueError, ZeroDivisionError):
             return None
 
-    return {
+    out = {
         "latency_cycles_best": cs.get("BestLatency"),
         "latency_cycles_worst": cs.get("WorstLatency"),
         "interval_cycles": cs.get("IntervalMax"),
@@ -637,6 +863,138 @@ def parse_report(report):
         "BRAM_18K": cs.get("BRAM_18K"),
         "BRAM_%": pct(cs.get("BRAM_18K"), cs.get("AvailableBRAM_18K")),
     }
+    if cosim:
+        out["cosim_status"] = f"{cosim.get('RTL', '')} | {cosim.get('Status', '')}".strip(" |")
+        out["cosim_latency_min"] = cosim.get("LatencyMin")
+        out["cosim_latency_max"] = cosim.get("LatencyMax")
+        out["cosim_interval_min"] = cosim.get("IntervalMin")
+        out["cosim_interval_max"] = cosim.get("IntervalMax")
+    return out
+
+
+def compute_error_stats(diff):
+    """Возвращает (mae, rmse, max_err) по столбцам для массива ошибок diff."""
+    abs_d = np.abs(diff)
+    mae = abs_d.mean(axis=0)
+    rmse = np.sqrt(np.mean(diff ** 2, axis=0))
+    max_e = abs_d.max(axis=0)
+    return mae, rmse, max_e
+
+
+def print_eval_block(title, y_hls, y_ref, y_true=None, y_scale=None, mask=None):
+    """Печатает MAE, RMSE и Max Error (опционально по маске, например near_boundary)."""
+    sl = slice(None) if mask is None else mask
+    hls_s = y_hls[sl]
+    ref_s = y_ref[sl]
+    scale = 1.0 if y_scale is None else y_scale
+    q_diff = (hls_s - ref_s) * scale
+    q_mae, q_rmse, q_max = compute_error_stats(q_diff)
+
+    print(f"\n--- {title} (N={len(hls_s)}) ---")
+    if y_true is not None:
+        true_s = y_true[sl]
+        f_mae, f_rmse, f_max = compute_error_stats(ref_s - true_s)
+        t_mae, t_rmse, t_max = compute_error_stats(hls_s - true_s)
+        for i, name in enumerate(OUTPUT_COLS[: q_mae.shape[0]]):
+            print(
+                f"  {name:>5} | float32 MAE={f_mae[i]:.6f} RMSE={f_rmse[i]:.6f} Max={f_max[i]:.6f} | "
+                f"HLS total MAE={t_mae[i]:.6f} RMSE={t_rmse[i]:.6f} Max={t_max[i]:.6f} | "
+                f"quant MAE={q_mae[i]:.6f} RMSE={q_rmse[i]:.6f} Max={q_max[i]:.6f}"
+            )
+    else:
+        for i, name in enumerate(OUTPUT_COLS[: q_mae.shape[0]]):
+            print(f"  {name:>5} | quant MAE={q_mae[i]:.6f} RMSE={q_rmse[i]:.6f} Max={q_max[i]:.6f}")
+
+
+def save_predictions(df_src, input_cols, y_true, y_ref, y_hls, out_path):
+    """Сохраняет входные точки, эталон, ответы Keras и ответы HLS для сквозной сверки."""
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    out_df = df_src[input_cols].copy()
+    if "near_boundary" in df_src.columns:
+        out_df["near_boundary"] = df_src["near_boundary"].values
+    n_out = y_hls.shape[1]
+    for i, name in enumerate(OUTPUT_COLS[:n_out]):
+        if y_true is not None:
+            out_df[f"true_{name}"] = y_true[:, i]
+        out_df[f"keras_{name}"] = y_ref[:, i]
+        out_df[f"hls_{name}"] = y_hls[:, i]
+    out_df.to_csv(out_path, index=False)
+    print(f"  [предсказания сохранены -> {out_path}]")
+
+
+def save_hls_reports(out_dir, reports_dir):
+    """Копирует финальные отчёты Vitis HLS, cosim и конфиг hls4ml в reports_dir."""
+    os.makedirs(reports_dir, exist_ok=True)
+    sol_dir = os.path.join(out_dir, "myproject_prj", "solution1")
+    candidates = [
+        ([os.path.join(sol_dir, "syn", "report", "myproject_csynth.rpt")], "myproject_csynth.rpt"),
+        ([os.path.join(sol_dir, "syn", "report", "csynth.rpt")], "csynth.rpt"),
+        ([os.path.join(sol_dir, "sim", "report", "myproject_cosim.rpt")], "myproject_cosim.rpt"),
+        (
+            [
+                os.path.join(out_dir, "tb_data", "csim_results.log"),
+                os.path.join(sol_dir, "csim", "build", "tb_data", "csim_results.log"),
+            ],
+            "csim_results.log",
+        ),
+        (
+            [
+                os.path.join(out_dir, "tb_data", "rtl_cosim_results.log"),
+                os.path.join(sol_dir, "sim", "wrapc_pc", "tb_data", "rtl_cosim_results.log"),
+                os.path.join(sol_dir, "sim", "wrapc", "tb_data", "rtl_cosim_results.log"),
+            ],
+            "rtl_cosim_results.log",
+        ),
+        ([os.path.join(out_dir, "hls4ml_config.yml")], "hls4ml_config.yml"),
+    ]
+    copied = []
+    for src_list, dst_name in candidates:
+        src = next((p for p in src_list if os.path.isfile(p)), None)
+        if src:
+            shutil.copy2(src, os.path.join(reports_dir, dst_name))
+            copied.append(dst_name)
+    if copied:
+        print(f"  [отчёты HLS/cosim сохранены -> {reports_dir}: {', '.join(copied)}]")
+
+
+def _cleanup_sim_dir(out_dir):
+    """Удаляет папку sim перед cosim, чтобы обойти ошибку блокировки [COSIM 212-366] на Windows."""
+    sim_dir = os.path.join(out_dir, "myproject_prj", "solution1", "sim")
+    if not os.path.exists(sim_dir):
+        return
+
+    def _on_rm_error(func, path, exc_info):
+        try:
+            os.chmod(path, 0o700)
+            func(path)
+        except OSError:
+            pass
+
+    shutil.rmtree(sim_dir, onerror=_on_rm_error)
+    if os.path.exists(sim_dir):
+        print(
+            f"  [warn] Не удалось полностью очистить {sim_dir} "
+            "(возможно, файлы открыты в Vivado/xsim)."
+        )
+
+
+def _load_existing_table(table_path, append=False):
+    """Загружает существующую CSV-таблицу один раз перед циклом при --append."""
+    if not append or not os.path.exists(table_path):
+        return None
+    try:
+        return pd.read_csv(table_path)
+    except Exception as e:
+        print(f"  [warn] Не удалось дочитать {table_path} для --append ({e}); перезаписываем.")
+        return None
+
+
+def _save_table(rows, table_path, base_df=None):
+    """Сохраняет сводную таблицу в CSV, объединяя с base_df при наличии."""
+    df_new = pd.DataFrame(rows)
+    if base_df is not None and not base_df.empty:
+        df_new = pd.concat([base_df, df_new], ignore_index=True)
+    df_new.to_csv(table_path, index=False)
 
 
 # ----------------------------------------------------------------------------
@@ -646,6 +1004,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--model", help="файл Keras (.keras / .h5)")
     ap.add_argument("--points", help="CSV с тестовыми точками (model/test_points.csv)")
+    ap.add_argument("--input-cols", default=None,
+                    help='порядок входных столбцов CSV через "," '
+                         '(по умолчанию автоопределение: S,T,sigma,r или s_over_k,T,r,sigma)')
     ap.add_argument("--debug", action="store_true",
                     help="случайная сеть 2x16 и сгенерированные точки")
     ap.add_argument("--precisions", default="16,6;12,4;10,4;8,3",
@@ -661,27 +1022,59 @@ def main():
     ap.add_argument("--clock-ns", type=float, default=5.0,
                     help="период такта, нс (5.0 = 200 МГц)")
     ap.add_argument("--out", default="hls", help="папка для проектов hls4ml")
-    ap.add_argument("--table", default="fpga/quant_table.csv")
+    ap.add_argument("--table", default=None,
+                    help="CSV для сводной таблицы (по умолчанию eu_put/fpga/quant_table.csv "
+                         "или us_put/fpga/quant_table.csv в зависимости от --model)")
+    ap.add_argument("--append", action="store_true",
+                    help="дописать новые строки к существующему --table вместо перезаписи")
     ap.add_argument("--y-std", default=None,
                     help="4 числа через запятую: масштаб денормировки выходов "
-                         "(price,delta,gamma,vega). "
-                         "Нужно, если в CSV выходы нормированы; ошибки пересчитаются "
-                         "в физические единицы")
+                         "(price,delta,gamma,vega)")
+    ap.add_argument("--y-mean", default=None,
+                    help="4 числа через запятую: смещение денормировки выходов "
+                         "(в паре с --y-std включает сквозную проверку против CSV)")
+    ap.add_argument("--scaler", default=None,
+                    help="JSON-файл параметров нормировки (как в norm.py): "
+                         "стандартизирует входы и денормирует выходы")
+    ap.add_argument("--pred-out", default=None,
+                    help="CSV-файл для выгрузки предсказаний (эталон, Keras, HLS) для сквозной сверки")
+    ap.add_argument("--save-reports", default=None,
+                    help="папка для копирования отчётов HLS/cosim после --synth/--cosim")
     ap.add_argument("--no-profile", action="store_true",
-                    help="пропустить профилирование (пункт 5a)")
+                    help="пропустить графики профилирования hls4ml (пункт 5a)")
     ap.add_argument("--synth", action="store_true",
                     help="после C-симуляции сделать синтез — ресурсы и задержка (долго)")
     ap.add_argument("--cosim", action="store_true",
                     help="со-симуляция для подтверждения задержки (включает --synth)")
+    ap.add_argument("--no-validate", action="store_true",
+                    help="не сверять побайтово csim_results.log и rtl_cosim_results.log при --cosim")
+    ap.add_argument("--export", action="store_true",
+                    help="экспортировать IP-блок для Vivado в impl/ip (включает --synth)")
+    ap.add_argument("--no-reset", action="store_true",
+                    help="не пересоздавать solution1 с нуля при запуске Vitis HLS")
     args = ap.parse_args()
 
-    if args.cosim:
+    if args.cosim or args.export:
         args.synth = True
 
+    if not args.table:
+        model_norm = os.path.normpath(args.model or "").replace("\\", "/")
+        if "eu_put" in model_norm.split("/"):
+            args.table = "eu_put/fpga/quant_table.csv"
+        else:
+            args.table = "us_put/fpga/quant_table.csv"
+
+    scaler = load_scaler(args.scaler) if args.scaler else None
+
     # --- модель и точки ---
+    y_true = None
+    near_boundary = None
     if args.debug:
         model = build_debug_model()
-        X, y_ref = make_debug_points(model)
+        X_raw, y_ref_model = make_debug_points(model)
+        X_model = X_raw
+        input_cols = list(DEFAULT_INPUT_COLS_US)
+        df_src = pd.DataFrame(X_raw, columns=input_cols)
         print("[debug] случайная сеть 2x16 (как лучшая настройка), "
               "сгенерированные точки: цифры ошибок для отчёта НЕ годятся")
     else:
@@ -689,13 +1082,53 @@ def main():
             sys.exit("Нужны --model и --points (или --debug)")
         from tensorflow import keras
         model = keras.models.load_model(args.model, compile=False)
-        X, y_ref = load_points(args.points, model)
+        df_src, input_cols, X_raw, X_model, y_ref_model, y_true, near_boundary = load_points(
+            args.points, model, input_cols=args.input_cols, scaler=scaler
+        )
 
-    print(f"Точек: {len(X)}, входов: {X.shape[1]}, выходов: {y_ref.shape[1]}")
+    print(f"Точек: {len(X_model)}, входов: {X_model.shape[1]}, выходов: {y_ref_model.shape[1]}")
 
-    y_scale = np.ones(y_ref.shape[1], dtype="float64")
+    n_out = y_ref_model.shape[1]
+    y_scale = np.ones(n_out, dtype="float64")
+    y_mean = np.zeros(n_out, dtype="float64")
+    has_y_scale = False
+    has_y_mean = False
+
+    if scaler and scaler.get("y_scale") is not None:
+        y_scale = scaler["y_scale"]
+        has_y_scale = True
+    if scaler and scaler.get("y_mean") is not None:
+        y_mean = scaler["y_mean"]
+        has_y_mean = True
     if args.y_std:
-        y_scale = np.array([float(v) for v in args.y_std.split(",")])
+        y_scale = np.array([float(v) for v in args.y_std.split(",")], dtype="float64")
+        has_y_scale = True
+    if args.y_mean:
+        y_mean = np.array([float(v) for v in args.y_mean.split(",")], dtype="float64")
+        has_y_mean = True
+
+    if has_y_scale and not has_y_mean:
+        y_ref_phys = y_ref_model.astype("float64")
+        if y_true is not None:
+            print("[warn] Передан --y-std без y_mean: "
+                  "сквозная ошибка против истины из CSV отключена, считаем только потери квантования.")
+            y_true = None
+    elif has_y_scale or has_y_mean:
+        y_ref_phys = y_ref_model.astype("float64") * y_scale + y_mean
+    else:
+        y_ref_phys = y_ref_model.astype("float64")
+
+    float_mae = {}
+    if y_true is not None:
+        f_mae, f_rmse, f_max = compute_error_stats(y_ref_phys - y_true)
+        print("\n--- Базовая точность исходной модели float32 (vs истина из CSV) ---")
+        for i, name in enumerate(OUTPUT_COLS[:n_out]):
+            float_mae[name] = float(f_mae[i])
+            thr_info = ""
+            if name in THRESHOLDS:
+                ok = "✓" if f_mae[i] <= THRESHOLDS[name] else "✗"
+                thr_info = f" vs лимит {THRESHOLDS[name]} -> {ok}"
+            print(f"  {name:>5}: MAE={f_mae[i]:.6f}, RMSE={f_rmse[i]:.6f}, max={f_max[i]:.6f}{thr_info}")
 
     if args.per_layer:
         run_items = [("per_layer", "per_layer", None, None)]
@@ -708,18 +1141,19 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     os.makedirs(os.path.dirname(args.table) or ".", exist_ok=True)
 
-    # данные для тестбенча (нужны для cosim)
+    # данные для тестбенча (нужны для cosim — в пространстве выходов модели)
     tb_in = tb_out = None
     if args.synth:
         tb_in = os.path.join(args.out, "tb_input.npy")
         tb_out = os.path.join(args.out, "tb_output.npy")
-        np.save(tb_in, X)
-        np.save(tb_out, y_ref)
+        np.save(tb_in, X_model)
+        np.save(tb_out, y_ref_model)
 
     if not args.synth:
         print("\n[info] Ресурсы и задержка не считаются. "
               "Добавьте --synth для полной таблицы (пункт 5c плана).")
 
+    base_df = _load_existing_table(args.table, append=args.append)
     rows = []
     profiling_done = False
 
@@ -732,47 +1166,116 @@ def main():
         config = make_config(model, width, integer, args.accum_extra,
                              args.reuse, args.strategy, args.clock_ns,
                              per_layer_yaml=args.per_layer)
+        overflow_ok = check_overflows(model, X_model, config)
         hls_model = convert(model, config, out_dir, args.part, args.clock_ns,
                             tb_in, tb_out)
 
         # --- Профилирование (пункт 5a) — один раз, для первой разрядности ---
         if not profiling_done and not args.no_profile:
-            run_profiling(model, hls_model, X, args.out)
+            run_profiling(model, hls_model, X_model, args.out)
             profiling_done = True
 
         # --- C-симуляция (пункт 5c) ---
         print("Компиляция C-модели...")
         hls_model.compile()
         print("C-симуляция (predict)...")
-        y_hls = hls_model.predict(np.ascontiguousarray(X)).reshape(y_ref.shape)
+        y_hls_model = hls_model.predict(np.ascontiguousarray(X_model)).reshape(y_ref_model.shape)
 
-        err = np.abs(y_hls.astype("float64") - y_ref.astype("float64")) * y_scale
+        if has_y_scale and not has_y_mean:
+            y_hls_phys = y_hls_model.astype("float64")
+            quant_diff = (y_hls_model.astype("float64") - y_ref_model.astype("float64")) * y_scale
+            total_diff = None
+        elif has_y_scale or has_y_mean:
+            y_hls_phys = y_hls_model.astype("float64") * y_scale + y_mean
+            quant_diff = y_hls_phys - y_ref_phys
+            total_diff = (y_hls_phys - y_true) if y_true is not None else None
+        else:
+            y_hls_phys = y_hls_model.astype("float64")
+            quant_diff = y_hls_phys - y_ref_phys
+            total_diff = (y_hls_phys - y_true) if y_true is not None else None
+
+        q_mae, q_rmse, q_max = compute_error_stats(quant_diff)
+        t_mae, t_rmse, t_max = compute_error_stats(total_diff) if total_diff is not None else (None, None, None)
+
         row = {
             "precision": label,
             "reuse": args.reuse,
             "strategy": args.strategy,
+            "overflow_ok": overflow_ok,
         }
-        for i, name in enumerate(OUTPUT_COLS[: err.shape[1]]):
-            row[f"mean_err_{name}"] = float(err[:, i].mean())
-            row[f"max_err_{name}"] = float(err[:, i].max())
-        for name, thr in THRESHOLDS.items():
-            if f"max_err_{name}" in row:
-                row[f"ok_{name}"] = row[f"max_err_{name}"] <= thr
+        for i, name in enumerate(OUTPUT_COLS[:n_out]):
+            row[f"quant_mae_{name}"] = float(q_mae[i])
+            row[f"quant_rmse_{name}"] = float(q_rmse[i])
+            row[f"quant_max_{name}"] = float(q_max[i])
+            if total_diff is not None:
+                row[f"total_mae_{name}"] = float(t_mae[i])
+                row[f"total_rmse_{name}"] = float(t_rmse[i])
+                row[f"total_max_{name}"] = float(t_max[i])
 
-        # --- синтез / cosim (по желанию, пункт 5c — ресурсы и задержка) ---
+        # Проверка лимитов ML (по итоговой MAE, если есть истина в CSV; иначе по quant_max)
+        for name, thr in THRESHOLDS.items():
+            if total_diff is not None and f"total_mae_{name}" in row:
+                row[f"ok_{name}"] = row[f"total_mae_{name}"] <= thr
+            elif f"quant_max_{name}" in row:
+                row[f"ok_{name}"] = row[f"quant_max_{name}"] <= thr
+
+        print_eval_block(
+            f"Ошибки {label} (вся выборка)",
+            y_hls_phys,
+            y_ref_phys,
+            y_true=y_true,
+            y_scale=y_scale if (has_y_scale and not has_y_mean) else None,
+        )
+        if near_boundary is not None and np.any(near_boundary):
+            print_eval_block(
+                f"Ошибки {label} вблизи границы (near_boundary=1)",
+                y_hls_phys,
+                y_ref_phys,
+                y_true=y_true,
+                y_scale=y_scale if (has_y_scale and not has_y_mean) else None,
+                mask=near_boundary,
+            )
+
+        # Экспорт предсказаний для сквозной проверки
+        default_pred_path = os.path.join(out_dir, "hls_predictions.csv")
+        save_predictions(df_src, input_cols, y_true, y_ref_phys, y_hls_phys, default_pred_path)
+        if args.pred_out:
+            if len(run_items) == 1:
+                pred_target = args.pred_out
+            else:
+                stem, ext = os.path.splitext(args.pred_out)
+                pred_target = f"{stem}_{tag}{ext or '.csv'}"
+            save_predictions(df_src, input_cols, y_true, y_ref_phys, y_hls_phys, pred_target)
+
+        # --- синтез / cosim / export (пункт 5c — ресурсы, задержка и IP) ---
         if args.synth:
             print("Синтез HLS (может занять 10-30 мин)...")
+            if args.cosim:
+                _cleanup_sim_dir(out_dir)
             try:
                 report = hls_model.build(
-                    reset=True, csim=args.cosim, synth=True, cosim=args.cosim,
-                    validation=False, export=False,
+                    reset=not args.no_reset,
+                    csim=args.cosim,
+                    synth=True,
+                    cosim=args.cosim,
+                    validation=(args.cosim and not args.no_validate),
+                    export=args.export,
                 )
                 row.update(parse_report(report))
                 if row.get("latency_cycles_worst") not in (None, "", "undef"):
                     try:
-                        row["latency_ns"] = float(row["latency_cycles_worst"]) * args.clock_ns
+                        cycles = float(row["latency_cycles_worst"])
+                        row["latency_ns"] = cycles * args.clock_ns
+                        if row.get("est_clock_ns") not in (None, "", "undef"):
+                            row["latency_est_ns"] = round(cycles * float(row["est_clock_ns"]), 2)
                     except ValueError:
                         pass
+                if args.export:
+                    ip_dir = os.path.join(out_dir, "myproject_prj", "solution1", "impl", "ip")
+                    print(f"  [IP экспортирован -> {ip_dir}]")
+                if args.save_reports:
+                    rep_dir = args.save_reports if len(run_items) == 1 else os.path.join(args.save_reports, tag)
+                    save_hls_reports(out_dir, rep_dir)
             except RuntimeError as e:
                 print(f"\n{e}\n")
                 print("[инфо] Синтез пропущен (Vitis HLS не найден). Таблица заполняется без ресурсов и задержки.")
@@ -789,7 +1292,7 @@ def main():
                 print(f"  {k}: {v}")
 
         # сохраняем после каждой разрядности
-        pd.DataFrame(rows).to_csv(args.table, index=False)
+        _save_table(rows, args.table, base_df=base_df)
         print(f"  [сохранено -> {args.table}]")
 
     # --- Итоговая таблица (пункт 5d) ---
@@ -802,14 +1305,38 @@ def main():
         print(df.to_string(index=False))
 
     # Проверка порогов
-    print("\n--- Проверка порогов ---")
-    for _, row in df.iterrows():
-        prec = row["precision"]
-        for name, thr in THRESHOLDS.items():
-            col = f"max_err_{name}"
-            if col in row and pd.notna(row[col]):
-                ok = "✓" if row[col] <= thr else "✗"
-                print(f"  {prec} | {name}: max_err={row[col]:.6f} vs порог {thr} -> {ok}")
+    if y_true is not None:
+        print("\n--- Лимиты ML (итоговая MAE vs истина) + потеря от квантования ---")
+        for _, row in df.iterrows():
+            prec = row["precision"]
+            for name, thr in THRESHOLDS.items():
+                t_col = f"total_mae_{name}"
+                t_rmse_col = f"total_rmse_{name}"
+                q_mae_col = f"quant_mae_{name}"
+                q_max_col = f"quant_max_{name}"
+                if t_col in row and pd.notna(row[t_col]):
+                    t_mae = row[t_col]
+                    delta_mae = t_mae - float_mae[name]
+                    ok = "✓" if t_mae <= thr else "✗"
+                    print(
+                        f"  {prec:>9} | {name:>5}: total_MAE={t_mae:.6f} "
+                        f"(RMSE={row[t_rmse_col]:.6f}, float32={float_mae[name]:.6f}, Δ={delta_mae:+.6f}) | "
+                        f"quant: MAE={row[q_mae_col]:.6f}, max={row[q_max_col]:.6f} | "
+                        f"лимит {thr} -> {ok}"
+                    )
+    else:
+        print("\n--- Проверка порогов (только потеря от квантования, истины в CSV нет) ---")
+        for _, row in df.iterrows():
+            prec = row["precision"]
+            for name, thr in THRESHOLDS.items():
+                q_mae_col = f"quant_mae_{name}"
+                q_max_col = f"quant_max_{name}"
+                if q_max_col in row and pd.notna(row[q_max_col]):
+                    ok = "✓" if row[q_max_col] <= thr else "✗"
+                    print(
+                        f"  {prec:>9} | {name:>5}: quant_MAE={row[q_mae_col]:.6f}, "
+                        f"quant_max={row[q_max_col]:.6f} vs {thr} -> {ok}"
+                    )
 
     print(f"\nТаблица сохранена: {args.table}")
 
@@ -817,6 +1344,8 @@ def main():
         print("\n[подсказка] Для ресурсов и задержки: добавьте --synth")
     if not args.cosim:
         print("[подсказка] Для подтверждения задержки cosim (п.6 плана): добавьте --cosim")
+    if not args.export:
+        print("[подсказка] Для упаковки IP-блока для Vivado (impl/ip): добавьте --export")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,77 @@
+Backend: Vitis
+ClockPeriod: 5.0
+ClockUncertainty: 27%
+HLSConfig:
+  LayerName:
+    dense_19:
+      Precision:
+        accum: ap_fixed<32,10>
+        bias: ap_fixed<24,5>
+        result: ap_fixed<19,4>
+        weight: ap_fixed<24,6>
+      ReuseFactor: 4
+      Trace: false
+    dense_19_relu:
+      Precision:
+        result: ap_fixed<18,3>
+        table: fixed<18,8,TRN,WRAP,0>
+      ReuseFactor: 32
+      TableSize: 1024
+      Trace: false
+    dense_20:
+      Precision:
+        accum: ap_fixed<32,11>
+        bias: ap_fixed<24,2>
+        result: ap_fixed<22,7>
+        weight: ap_fixed<24,5>
+      ReuseFactor: 32
+      Trace: false
+    dense_20_relu:
+      Precision:
+        result: ap_fixed<18,4>
+        table: fixed<18,8,TRN,WRAP,0>
+      ReuseFactor: 32
+      TableSize: 1024
+      Trace: false
+    dense_21:
+      Precision:
+        accum: ap_fixed<32,11>
+        bias: ap_fixed<24,3>
+        result: ap_fixed<24,5>
+        weight: ap_fixed<24,5>
+      ReuseFactor: 32
+      Trace: false
+    input_layer_6:
+      Precision:
+        result: ap_fixed<18,3>
+      ReuseFactor: 32
+      Trace: false
+  Model:
+    BitExact: null
+    BramFactor: 1000000000
+    Precision:
+      default: fixed<16,6>
+    ReuseFactor: 32
+    Strategy: Resource
+    TraceOutput: false
+IOType: io_stream
+InputData: hls/relu64x64_rf32\tb_input.npy
+InputShapes:
+  input_layer_6:
+  - 4
+KerasModel: !keras_model 'hls/relu64x64_rf32\prj_per_layer/keras_model.keras'
+OutputDir: hls/relu64x64_rf32\prj_per_layer
+OutputPredictions: hls/relu64x64_rf32\tb_output.npy
+OutputShapes:
+  layer6_out:
+  - 4
+Part: xc7z020clg400-1
+ProjectName: myproject
+Stamp: 56cce054
+Version: 1.0.0
+WriterConfig:
+  Namespace: null
+  TBOutputStream: both
+  WriteEmulationConstants: false
+  WriteTar: false
+  WriteWeightsTxt: true

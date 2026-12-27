@@ -1,0 +1,28 @@
+input_layer_17:
+  Precision:
+    result: ap_fixed<18,3>
+dense_51:
+  ReuseFactor: 4
+  Precision:
+    weight: ap_fixed<24,6>
+    bias: ap_fixed<24,5>
+    accum: ap_fixed<32,10>
+    result: ap_fixed<19,4>
+dense_51_relu:
+  Precision:
+    result: ap_fixed<18,3>
+dense_52:
+  Precision:
+    weight: ap_fixed<24,5>
+    bias: ap_fixed<24,2>
+    accum: ap_fixed<32,11>
+    result: ap_fixed<22,7>
+dense_52_relu:
+  Precision:
+    result: ap_fixed<18,4>
+dense_53:
+  Precision:
+    weight: ap_fixed<24,5>
+    bias: ap_fixed<24,3>
+    accum: ap_fixed<32,11>
+    result: ap_fixed<24,5>
